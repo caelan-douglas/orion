@@ -118,7 +118,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = SubResource("NoiseTexture2D_r03hf")
 script = ExtResource("3_24wfo")
-cloud_speed = 2.0
+cloud_speed = 1.5
 
 [node name="Ship2" parent="." unique_id=352365302 instance=ExtResource("4_tvnvu")]
 transform = Transform3D(-0.93495, 0, -0.354781, 0, 1, 0, 0.354781, 0, -0.93495, -5.82013, 24.9382, -139.276)
