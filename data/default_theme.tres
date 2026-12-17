@@ -1,0 +1,39 @@
+[gd_resource type="Theme" format=3 uid="uid://bpsp8hu86mefr"]
+
+[ext_resource type="StyleBox" uid="uid://ir43cpyhnpm3" path="res://data/theme/button_stylebox_hover.tres" id="1_47hc6"]
+[ext_resource type="StyleBox" uid="uid://30emkc7siwi" path="res://data/theme/button_stylebox.tres" id="1_uiit7"]
+[ext_resource type="FontFile" uid="uid://du2qjd0c4hwjl" path="res://data/font/cdpixelbig.ttf" id="1_x3fhk"]
+[ext_resource type="StyleBox" uid="uid://brhdn1opi6wsp" path="res://data/theme/button_stylebox_pressed.tres" id="3_yoa6b"]
+[ext_resource type="StyleBox" uid="uid://cjwl5hhes4m7j" path="res://data/theme/lineedit.tres" id="4_e74n4"]
+[ext_resource type="StyleBox" uid="uid://bgpekpnxu67ri" path="res://data/theme/lineedit_focused.tres" id="4_vjq4v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qfra2"]
+bg_color = Color(1, 1, 1, 1)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7twl3"]
+bg_color = Color(5.0055983e-06, 0.62773, 0.76534367, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0)
+
+[resource]
+default_font = ExtResource("1_x3fhk")
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/styles/hover = ExtResource("1_47hc6")
+Button/styles/hover_mirrored = ExtResource("1_47hc6")
+Button/styles/normal = ExtResource("1_uiit7")
+Button/styles/normal_mirrored = ExtResource("1_uiit7")
+Button/styles/pressed = ExtResource("3_yoa6b")
+Button/styles/pressed_mirrored = ExtResource("3_yoa6b")
+LineEdit/styles/focus = ExtResource("4_vjq4v")
+LineEdit/styles/normal = ExtResource("4_e74n4")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_qfra2")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_7twl3")

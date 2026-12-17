@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://u6c4sdvul4l8"]
+
+[ext_resource type="Script" uid="uid://ciekkn58ifr1j" path="res://src/camera.gd" id="1_tdoif"]
+
+[node name="Camera" type="Camera3D" unique_id=1336777514]
+transform = Transform3D(-0.9195212, -0.09478127, -0.381441, 0, 0.97048813, -0.24114895, 0.39304036, -0.22174159, -0.8923844, 0, 0, 0)
+near = 0.1
+far = 2048.0
+script = ExtResource("1_tdoif")

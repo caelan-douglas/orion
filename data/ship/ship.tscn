@@ -1,0 +1,236 @@
+[gd_scene format=3 uid="uid://5sqsvvg0m0ux"]
+
+[ext_resource type="Script" uid="uid://dricw25o2g6v5" path="res://src/player_ship.gd" id="1_367hw"]
+[ext_resource type="PackedScene" uid="uid://c23r5f4rhfr42" path="res://data/weapon/cannon/cannon.tscn" id="2_c8ejp"]
+[ext_resource type="PackedScene" uid="uid://rxbaukk537rk" path="res://data/ship/model/ship2.blend" id="2_rer0w"]
+[ext_resource type="Material" uid="uid://daine5r53lbtv" path="res://data/textures/ship_default.tres" id="3_netdg"]
+[ext_resource type="Material" uid="uid://d2u3ow1q1tm2b" path="res://data/textures/glass.tres" id="4_netdg"]
+[ext_resource type="AudioStream" uid="uid://b3nhmippveetq" path="res://data/audio/explosion_0.ogg" id="7_c8ejp"]
+[ext_resource type="Texture2D" uid="uid://dkmmam4sh4l0l" path="res://data/textures/crosshair.png" id="8_svlva"]
+[ext_resource type="Shader" uid="uid://n4raqh3jjioh" path="res://data/shaders/dither_transparency.gdshader" id="9_mq1kl"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_g80h1"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:linear_velocity")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_54twb"]
+points = PackedVector3Array(2.68158, 0.675138, 0.0149004, 2.28559, 0.675138, 0.020731, 0.825073, 0.332028, 3.30917, 2.53525, -0.141263, 1.02164, 2.60004, 0.177923, 0.0226746, 2.6006, 0.181134, 0, 2.68158, 0.675138, -0.015548, 0.543022, 0.332028, 3.30917, 2.28057, 0.675138, 0, -0.27688, 0.389299, 0, 0.498899, -0.0828528, 3.1336, 0.729008, -0.0685608, 3.13554, 2.59166, 0.129248, 0.0246179, 2.51961, -0.164565, 1.02164, 2.53525, -0.141263, -1.02229, 2.59166, 0.129248, -0.0252657, 2.60004, 0.177923, -0.0233221, 0.825073, 0.332028, -3.30917, 2.28559, 0.675138, -0.0213785, -2.96167, -0.0363522, 0.292176, -3.00412, -0.111644, 0.320681, 0.268791, -0.0102539, 3.12712, -2.85834, 0.0144981, 0, 0.543022, 0.332028, -3.30917, 0.291131, -0.244725, 2.26226, 0.718955, -0.244725, 2.26226, -3.02422, -0.147374, 0.267558, 0.149827, -0.372627, 0.271445, 0.151502, -0.376563, 0, 2.51961, -0.164565, -1.02229, 0.729008, -0.0685608, -3.13619, 0.498899, -0.0828528, -3.13425, -2.9572, -0.028792, 0.206661, -2.97731, -0.0486764, 0.211196, -2.9801, -0.0540618, 0.272741, -3.00803, -0.103566, 0.29088, -3.02087, -0.125107, 0.258488, -2.96167, -0.0363522, -0.292824, -2.9572, -0.028792, -0.207309, 0.268791, -0.0102539, -3.12777, -3.00412, -0.111644, -0.321328, -1.92283, -0.349636, 0.158073, -1.47825, -0.375941, 0.193056, -3.02422, -0.147374, -0.268206, -2.48861, -0.272376, 0, -1.48104, -0.38288, 0, 0.149827, -0.372627, -0.272093, 0.718955, -0.244725, -2.2629, 0.291131, -0.244725, -2.2629, -2.97731, -0.0486764, -0.211843, -3.02087, -0.125107, -0.259136, -2.9801, -0.0540618, -0.273388, -3.00803, -0.103566, -0.291528, -1.93232, -0.352432, 0, -1.92283, -0.349636, -0.158721, -1.47825, -0.375941, -0.193704)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mq1kl"]
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("7_c8ejp")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c8ejp"]
+radius = 30.0
+height = 100.0
+
+[sub_resource type="Curve" id="Curve_g80h1"]
+_data = [Vector2(0, 0.130855), 0.0, 0.0, 0, 0, Vector2(0.696302, 0.601061), 0.0220773, 0.0220773, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_mq1kl"]
+width = 32
+curve = SubResource("Curve_g80h1")
+
+[sub_resource type="Curve" id="Curve_mq1kl"]
+_data = [Vector2(0, 0.969537), 0.0, 0.471962, 0, 0, Vector2(1, 0), -14.1533, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_sqkw1"]
+width = 64
+curve = SubResource("Curve_mq1kl")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sqkw1"]
+lifetime_randomness = 0.28
+emission_shape = 1
+emission_sphere_radius = 1.0
+angle_min = -145.4
+angle_max = 145.4
+angular_velocity_min = -153.73
+angular_velocity_max = 177.08
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_sqkw1")
+color = Color(0.147672, 0.147672, 0.147672, 1)
+alpha_curve = SubResource("CurveTexture_mq1kl")
+turbulence_noise_strength = 3.45
+turbulence_influence_max = 0.368
+turbulence_initial_displacement_min = -0.899999
+turbulence_initial_displacement_max = 0.900002
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mq1kl"]
+render_priority = 0
+shader = ExtResource("9_mq1kl")
+
+[sub_resource type="SphereMesh" id="SphereMesh_sqkw1"]
+material = SubResource("ShaderMaterial_mq1kl")
+radial_segments = 6
+rings = 2
+
+[sub_resource type="Curve" id="Curve_x5bni"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.0974395, 0.686271), 0.0, 0.0, 0, 0, Vector2(0.684922, 0.531343), -0.953, -0.953, 0, 0, Vector2(1, 0), -1.16467, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_gav7g"]
+width = 32
+curve = SubResource("Curve_x5bni")
+
+[sub_resource type="Curve" id="Curve_sqkw1"]
+_limits = [0.0, 6.72, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.471962, 0, 0, Vector2(0.0433855, 2.91993), 3.9035, 3.9035, 0, 0, Vector2(1, 0), -14.1533, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4pv1x"]
+width = 64
+curve = SubResource("Curve_sqkw1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x5bni"]
+lifetime_randomness = 0.28
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.5
+emission_ring_radius = 2.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angle_min = -145.4
+angle_max = 145.4
+spread = 180.0
+flatness = 1.0
+initial_velocity_min = 4.0
+initial_velocity_max = 12.0
+angular_velocity_min = -153.73
+angular_velocity_max = 177.08
+gravity = Vector3(0, 5, 0)
+scale_curve = SubResource("CurveTexture_4pv1x")
+color = Color(0.434976, 0.254554, 0.232577, 1)
+alpha_curve = SubResource("CurveTexture_gav7g")
+turbulence_noise_strength = 3.45
+turbulence_influence_max = 0.368
+turbulence_initial_displacement_min = -0.899999
+turbulence_initial_displacement_max = 0.900002
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sqkw1"]
+render_priority = 0
+shader = ExtResource("9_mq1kl")
+
+[sub_resource type="SphereMesh" id="SphereMesh_4pv1x"]
+material = SubResource("ShaderMaterial_sqkw1")
+radial_segments = 6
+rings = 2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hflw7"]
+radius = 7.0
+
+[node name="Ship" type="RigidBody3D" unique_id=904914682]
+collision_layer = 2
+collision_mask = 3
+mass = 995.0
+contact_monitor = true
+max_contacts_reported = 1
+angular_damp = 5.0
+script = ExtResource("1_367hw")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=612218074]
+replication_config = SubResource("SceneReplicationConfig_g80h1")
+
+[node name="PrimaryWeapons" type="Node3D" parent="." unique_id=1537366911]
+
+[node name="CannonL" parent="PrimaryWeapons" unique_id=1830038493 instance=ExtResource("2_c8ejp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.185, 0, -3.237)
+
+[node name="SecondaryWeapons" type="Node3D" parent="." unique_id=1720477098]
+
+[node name="CannonR" parent="SecondaryWeapons" unique_id=137994480 instance=ExtResource("2_c8ejp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.185, 0, -3.237)
+
+[node name="Mesh" parent="." unique_id=854124432 instance=ExtResource("2_rer0w")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+
+[node name="ship" parent="Mesh" index="0" unique_id=1825531947]
+surface_material_override/0 = ExtResource("3_netdg")
+surface_material_override/1 = ExtResource("4_netdg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=491285584]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_54twb")
+
+[node name="HitAudio" type="AudioStreamPlayer3D" parent="." unique_id=121296762]
+stream = SubResource("AudioStreamRandomizer_mq1kl")
+volume_db = -4.0
+max_db = -8.0
+
+[node name="FireArea" type="Area3D" parent="." unique_id=680169979]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FireArea" unique_id=1007892613]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -54)
+shape = SubResource("CapsuleShape3D_c8ejp")
+
+[node name="CollisionArea" type="Area3D" parent="." unique_id=1865961005]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionArea" unique_id=594353984]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -54)
+shape = SubResource("CapsuleShape3D_c8ejp")
+
+[node name="Crosshair" type="Sprite3D" parent="." unique_id=129439383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -35)
+visible = false
+modulate = Color(1, 1, 1, 0.419608)
+pixel_size = 0.005
+billboard = 1
+no_depth_test = true
+fixed_size = true
+texture_filter = 0
+texture = ExtResource("8_svlva")
+
+[node name="DamageParticles" type="GPUParticles3D" parent="." unique_id=246208727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 1)
+emitting = false
+amount = 96
+lifetime = 2.0
+fixed_fps = 15
+visibility_aabb = AABB(-16, -16, -16, 32, 32, 32)
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_sqkw1")
+draw_pass_1 = SubResource("SphereMesh_sqkw1")
+
+[node name="GroundParticles" type="GPUParticles3D" parent="." unique_id=1837019701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4, 2)
+emitting = false
+amount = 96
+lifetime = 2.0
+fixed_fps = 15
+visibility_aabb = AABB(-16, -16, -16, 32, 32, 32)
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_x5bni")
+draw_pass_1 = SubResource("SphereMesh_4pv1x")
+
+[node name="GroundCast" type="RayCast3D" parent="." unique_id=367143457]
+top_level = true
+target_position = Vector3(0, -14, 0)
+collision_mask = 4
+
+[node name="Name" type="Label3D" parent="." unique_id=957251300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, 0)
+visible = false
+pixel_size = 0.004
+billboard = 1
+fixed_size = true
+texture_filter = 0
+modulate = Color(0.4862745, 0.8156863, 0.44705883, 0.5019608)
+text = "id"
+outline_size = 8
+
+[node name="TerrainArea" type="Area3D" parent="." unique_id=1127711129]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TerrainArea" unique_id=1473671383]
+shape = SubResource("SphereShape3D_hflw7")
+
+[editable path="Mesh"]

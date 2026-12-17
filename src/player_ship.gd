@@ -1,0 +1,98 @@
+extends Ship
+class_name PlayerShip
+
+const AIM_RANGE : float = 0.2
+var near_terrain : bool = false
+var last_velocity : Vector3 = Vector3.ZERO
+
+@onready var _terrain_area : Area3D = $TerrainArea
+
+func _enter_tree() -> void:
+	set_multiplayer_authority(int(name))
+
+func _ready() -> void:
+	super()
+	add_to_group(&"players")
+	go_to_spawn()
+	
+	body_entered.connect(_on_body_entered)
+	
+	if is_multiplayer_authority():
+		$Crosshair.visible = true
+		Context.player = self
+		_check_terrain()
+	else:
+		# get all player data w. names
+		Context.update_peer_data.rpc_id(1)
+		await Context.player_data_updated
+		
+		$Name.visible = true
+		$Name.text = Context.player_data[name]["display_name"]
+
+func _on_body_entered(body : PhysicsBody3D) -> void:
+	if !multiplayer.is_server(): return
+	
+	var damage_rel_vel := clampf(remap(absf(last_velocity.length_squared() - linear_velocity.length_squared()), 500, 2300, 0, 1), 0, 1)
+	if damage_rel_vel < 0.01: return
+	
+	print("YOWCH!!!!")
+	send_shield_rpc.rpc(shield - damage_rel_vel * 55)
+
+func go_to_spawn() -> void:
+	var spawnpoint : Node3D = get_tree().get_nodes_in_group(&"spawnpoint_player").pick_random()
+	global_position = spawnpoint.global_position
+	global_rotation = spawnpoint.global_rotation
+
+func _check_terrain() -> void:
+	await get_tree().create_timer(0.5).timeout
+	near_terrain = _terrain_area.has_overlapping_bodies()
+	_check_terrain()
+
+func _physics_process(delta: float) -> void:
+	# handle input before base ship process
+	if is_multiplayer_authority():
+		_handle_input()
+		if get_viewport().get_camera_3d() is Camera:
+			get_viewport().get_camera_3d().target = self
+	# base ship process
+	super(delta)
+	last_velocity = linear_velocity
+
+func _handle_input() -> void:
+	if !is_multiplayer_authority(): return
+	
+	if Input.is_action_pressed("brake"): 
+		thrust -= 0.01
+	else:
+		thrust += 0.01
+	
+	pitch = Input.get_axis("pitch_down", "pitch_up")
+	roll = Input.get_axis("roll_left", "roll_right")
+
+	var weapon_dir : Vector3 = -transform.basis.z
+	# Set weapon targets
+	for weapon : Weapon in weapons:
+		# Weapon aim dir
+		if Context.is_using_controller:
+			weapon_dir += transform.basis.y * Input.get_axis("aim_down", "aim_up") * AIM_RANGE
+			weapon_dir += transform.basis.x * Input.get_axis("aim_left", "aim_right") * AIM_RANGE
+		else:
+			weapon_dir += transform.basis.y * -mouse_input_strength().y * AIM_RANGE
+			weapon_dir += transform.basis.x * mouse_input_strength().x * AIM_RANGE
+		# update visual
+		if $Crosshair:
+			$Crosshair.global_position = global_position + (weapon_dir * 35)
+	
+	if Input.is_action_pressed("fire_primary"):
+		for weapon : Weapon in weapons:
+			if weapon.weapon_rank == Weapon.Rank.PRIMARY:
+				weapon.fire.rpc_id(1, weapon_dir)
+	if Input.is_action_pressed("fire_secondary"):
+		for weapon : Weapon in weapons:
+			if weapon.weapon_rank == Weapon.Rank.SECONDARY:
+				weapon.fire.rpc_id(1, weapon_dir)
+
+func mouse_input_strength(deadzone : float = 6) -> Vector2:
+	var raw : Vector2 = get_viewport().get_mouse_position() / get_viewport().get_visible_rect().size - Vector2(0.5, 0.5)
+	raw *= deadzone
+	return raw.clamp(Vector2(-1, -1), Vector2(1, 1))

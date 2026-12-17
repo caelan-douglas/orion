@@ -1,0 +1,19 @@
+[gd_resource type="Environment" format=3 uid="uid://b6xx46ymma77w"]
+
+[ext_resource type="Shader" uid="uid://cjp4bpr2u7pwr" path="res://data/shader/sky.gdshader" id="1_7twl3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nvvnh"]
+shader = ExtResource("1_7twl3")
+shader_parameter/albedo = Color(0.5202659, 0.6930579, 0.7687144, 1)
+
+[sub_resource type="Sky" id="Sky_j1fxc"]
+sky_material = SubResource("ShaderMaterial_nvvnh")
+radiance_size = 0
+
+[resource]
+background_mode = 2
+background_color = Color(0.60568607, 0.7733099, 0.87160593, 1)
+sky = SubResource("Sky_j1fxc")
+tonemap_mode = 2
+tonemap_white = 3.0
+adjustment_enabled = true

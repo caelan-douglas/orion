@@ -1,0 +1,109 @@
+extends RigidBody3D
+class_name Ship
+
+enum State {
+	NORMAL,
+	PLAYBACK
+}
+
+var _state : State = State.NORMAL
+var display_name : String = ""
+
+var accel_force : float = 55000
+var pitch_force : float = 21000
+var roll_force : float = 17000
+
+var addl_accel : float = 0
+var drag : float = 1200
+var roll_airspeed_div : float = 22
+
+var thrust : float = 0
+var pitch : float = 0
+var roll : float = 0
+
+var weapons : Array[Weapon]
+var primary_weapon_heat : int:
+	get:
+		return weapons[0].heat
+var secondary_weapon_heat : int:
+	get:
+		return weapons[1].heat
+
+var shield : int = 100
+var shield_max : int = 100
+
+@onready var hit_audio : AudioStreamPlayer3D = $HitAudio
+@onready var raycast_ground : RayCast3D = $GroundCast
+@onready var damage_particles : GPUParticles3D = $DamageParticles
+@onready var ground_particles : GPUParticles3D = $GroundParticles
+
+func _ready() -> void:
+	if $PrimaryWeapons:
+		for n : Node in $PrimaryWeapons.get_children():
+			if n is Weapon:
+				weapons.append(n)
+	if $SecondaryWeapons:
+		for n : Node in $SecondaryWeapons.get_children():
+			if n is Weapon:
+				n.weapon_rank = Weapon.Rank.SECONDARY
+				weapons.append(n)
+	
+	if multiplayer.is_server():
+		update_shield()
+
+# Only run by server
+@rpc("any_peer", "call_local", "reliable")
+func on_hit() -> void:
+	if multiplayer.get_remote_sender_id() != 1: return
+	
+	if multiplayer.is_server():
+		send_shield_rpc.rpc(shield - 10)
+
+# Only run by server
+@rpc("any_peer", "call_local", "reliable")
+func send_shield_rpc(val : int) -> void:
+	if multiplayer.get_remote_sender_id() != 1: return
+	if val < shield:
+		hit_audio.play()
+	shield = val
+	# TODO: hardcoded
+	if shield < 35:
+		damage_particles.emitting = true
+
+func update_shield() -> void:
+	if !multiplayer.is_server(): return
+	
+	shield += 2
+	shield = clampi(shield, 0, shield_max)
+	send_shield_rpc.rpc(shield)
+	await get_tree().create_timer(1).timeout
+	update_shield()
+
+func _get_airspeed() -> float:
+	return linear_velocity.length()
+
+func _physics_process(delta: float) -> void:
+	# set ground cast position (cast is top level)
+	raycast_ground.global_position = global_position
+	raycast_ground.global_rotation = Vector3.ZERO
+	thrust = clampf(thrust, 0, 1)
+	angular_damp = 4 + thrust
+	
+	_move()
+	_check_raycasts()
+
+func _move() -> void:
+	addl_accel = clampf(_get_airspeed() * 1000, 0, 40000)
+	apply_force(-basis.z * thrust * (accel_force + addl_accel))
+	apply_torque(basis.x * pitch * pitch_force)
+	apply_torque(-basis.z * roll * (roll_force * _get_airspeed() / roll_airspeed_div))
+	
+	#gravity_scale = clampf((-_get_airspeed()/40) + 1, 0.6, 1)
+	linear_damp = pow(_get_airspeed(), 2) / drag
+
+func _check_raycasts() -> void:
+	if raycast_ground.is_colliding() and _get_airspeed() > 10:
+		ground_particles.global_position = raycast_ground.get_collision_point()
+		ground_particles.emitting = true
+	else:
+		ground_particles.emitting = false

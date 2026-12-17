@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c23r5f4rhfr42"]
+
+[ext_resource type="Script" uid="uid://cwm0v7cj88euh" path="res://src/cannon.gd" id="1_1y5tc"]
+[ext_resource type="AudioStream" uid="uid://dd3noki68ig8" path="res://data/audio/fire1.ogg" id="2_00k6m"]
+[ext_resource type="AudioStream" uid="uid://cpqikbgn7bnwl" path="res://data/audio/fire2.ogg" id="3_eoygi"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_a3i0i"]
+random_pitch = 1.1
+streams_count = 2
+stream_0/stream = ExtResource("2_00k6m")
+stream_1/stream = ExtResource("3_eoygi")
+
+[node name="Cannon" type="Node3D" unique_id=189091515]
+script = ExtResource("1_1y5tc")
+
+[node name="FireAudio" type="AudioStreamPlayer3D" parent="." unique_id=1159955239]
+stream = SubResource("AudioStreamRandomizer_a3i0i")
+volume_db = -16.0
+max_db = -16.0
+doppler_tracking = 2

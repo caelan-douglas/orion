@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://bbgjr8qcsv6ay"]
+
+[ext_resource type="Theme" uid="uid://bpsp8hu86mefr" path="res://data/default_theme.tres" id="1_fgsk2"]
+[ext_resource type="Script" uid="uid://67exllxrypee" path="res://src/ui/debug_display.gd" id="2_tc8fk"]
+[ext_resource type="FontFile" uid="uid://dwc14rpwim6yo" path="res://data/font/cdpixelserif.ttf" id="3_aslbe"]
+[ext_resource type="StyleBox" uid="uid://bttwgf7admla4" path="res://data/theme/hud_panel_top.tres" id="4_aslbe"]
+[ext_resource type="Script" uid="uid://c57n8y7x513fg" path="res://src/ui/player_prop_bar.gd" id="4_hflw7"]
+[ext_resource type="StyleBox" uid="uid://cuco0gij61qtb" path="res://data/theme/hud_panel_bottom.tres" id="6_hflw7"]
+[ext_resource type="Script" uid="uid://c1pnfxivv4eo2" path="res://src/ui/terrain_ui.gd" id="7_hflw7"]
+[ext_resource type="AudioStream" uid="uid://d0jqr4nikiltv" path="res://data/audio/blip.ogg" id="8_okbr2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_24wfo"]
+bg_color = Color(0.99999994, 0.48386198, 0.23921087, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0)
+
+[node name="HUD" type="CanvasLayer" unique_id=2084864968]
+
+[node name="DebugDisplay" type="Label" parent="." unique_id=1213192335]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 133.0
+offset_bottom = 27.0
+theme = ExtResource("1_fgsk2")
+theme_override_fonts/font = ExtResource("3_aslbe")
+text = "This is some text."
+script = ExtResource("2_tc8fk")
+
+[node name="ServerText" type="RichTextLabel" parent="." unique_id=384149250]
+visible = false
+modulate = Color(1, 0.2752382, 0.354677, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -108.0
+offset_top = -30.0
+offset_right = 108.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_fgsk2")
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "[pulse freq=1.5 ease=-100]SERVER"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Top" type="PanelContainer" parent="." unique_id=2138012356]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -165.0
+offset_right = 165.0
+offset_bottom = 15.0
+grow_horizontal = 2
+theme_override_styles/panel = ExtResource("4_aslbe")
+
+[node name="Hbox" type="HBoxContainer" parent="Top" unique_id=296983005]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="Hbox" type="HBoxContainer" parent="Top/Hbox" unique_id=1643207093]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="Top/Hbox/Hbox" unique_id=1591978549]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_aslbe")
+text = "SHIELD"
+horizontal_alignment = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Top/Hbox/Hbox" unique_id=1998089718]
+custom_minimum_size = Vector2(64, 11)
+layout_mode = 2
+size_flags_vertical = 4
+step = 1.0
+value = 100.0
+rounded = true
+show_percentage = false
+script = ExtResource("4_hflw7")
+
+[node name="Hbox2" type="HBoxContainer" parent="Top/Hbox" unique_id=1799763853]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Top/Hbox/Hbox2" unique_id=848281749]
+layout_mode = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Top/Hbox/Hbox2/VBoxContainer" unique_id=1025819129]
+custom_minimum_size = Vector2(64, 5)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/fill = SubResource("StyleBoxFlat_24wfo")
+max_value = 80.0
+value = 50.0
+fill_mode = 1
+show_percentage = false
+script = ExtResource("4_hflw7")
+prop = "primary_weapon_heat"
+over_value = 60
+
+[node name="ProgressBar2" type="ProgressBar" parent="Top/Hbox/Hbox2/VBoxContainer" unique_id=1074216565]
+custom_minimum_size = Vector2(64, 5)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/fill = SubResource("StyleBoxFlat_24wfo")
+max_value = 80.0
+value = 50.0
+fill_mode = 1
+show_percentage = false
+script = ExtResource("4_hflw7")
+prop = "secondary_weapon_heat"
+over_value = 60
+
+[node name="Label" type="Label" parent="Top/Hbox/Hbox2" unique_id=76874802]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_aslbe")
+text = "WEAPONS HEAT"
+
+[node name="Bottom" type="PanelContainer" parent="." unique_id=2039089794]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -19.0
+offset_right = 40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = ExtResource("6_hflw7")
+script = ExtResource("7_hflw7")
+
+[node name="Hbox" type="HBoxContainer" parent="Bottom" unique_id=1720191033]
+layout_mode = 2
+alignment = 1
+
+[node name="TerrainLabel" type="RichTextLabel" parent="Bottom/Hbox" unique_id=1649953971]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "[color=red][pulse freq=6 ease=-10]TERRAIN"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Blip" type="AudioStreamPlayer" parent="Bottom" unique_id=980132726]
+stream = ExtResource("8_okbr2")
+volume_db = -6.0
+pitch_scale = 1.3
