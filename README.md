@@ -4,7 +4,7 @@ Open-source online co-op plane fighter! :)
 
 ## About
 
-This is a project I started a while back, but never got around to finishing. So, here's hoping I can make it something fun! You can play online at https://orion.caeland.ca/index.html
+This is a project I started a while back, but never got around to finishing. So, here's hoping I can make it something fun! You can play online at https://orion.caeland.ca/ (assuming the server is up which it's probably not!)
 
 No AI was used to make this game.
 
