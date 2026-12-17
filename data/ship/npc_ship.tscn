@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b7rsmft8v6dcy"]
+
+[ext_resource type="PackedScene" uid="uid://5sqsvvg0m0ux" path="res://data/ship/ship.tscn" id="1_xm76g"]
+[ext_resource type="Script" uid="uid://x5kb78g5h2uk" path="res://src/npc_ship.gd" id="2_mmp3t"]
+[ext_resource type="Shader" uid="uid://c35rsia21ekcl" path="res://data/shaders/base.gdshader" id="4_ry4pb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ug48k"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_voj76"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_ug48k")
+shader = ExtResource("4_ry4pb")
+shader_parameter/albedo = Color(0.09239709, 0.09239706, 0.09239706, 1)
+shader_parameter/emission = Color(0.46797866, 0.103069715, 0.017216226, 1)
+shader_parameter/metallic = 0.05
+shader_parameter/roughness = 1.0
+shader_parameter/alpha_clip = 1.0
+shader_parameter/alpha_dither = false
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[node name="Ship" unique_id=904914682 instance=ExtResource("1_xm76g")]
+script = ExtResource("2_mmp3t")
+
+[node name="ship" parent="Mesh" parent_id_path=PackedInt32Array(854124432) index="0" unique_id=1825531947]
+surface_material_override/0 = SubResource("ShaderMaterial_voj76")
+
+[editable path="Mesh"]

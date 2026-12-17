@@ -6,8 +6,8 @@ enum FlyingStyle {
 }
 
 var target : Node3D
-var reaction_time : float = 0.3
-var near_reaction_time : float = 0.6
+var reaction_time : float = 0.4
+var near_reaction_time : float = 0.8
 var retarget_time : float = 5
 var flying_style : FlyingStyle = FlyingStyle.TARGET
 @onready var fire_area : Area3D = $FireArea
@@ -15,9 +15,20 @@ var flying_style : FlyingStyle = FlyingStyle.TARGET
 
 func _ready() -> void:
 	super()
+	add_to_group(&"npc_ships")
+	go_to_spawn()
 	_find_target()
 	for weapon in weapons:
 		weapon.base_cooldown = 16
+
+func update_shield() -> void:
+	# dont regen on npc ships
+	return
+
+func go_to_spawn() -> void:
+	var spawnpoint : Node3D = get_tree().get_nodes_in_group(&"spawnpoint_npc").pick_random()
+	global_position = spawnpoint.global_position
+	global_rotation = spawnpoint.global_rotation
 
 func _find_target() -> void:
 	if !multiplayer.is_server(): return
@@ -48,6 +59,12 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 
 func _control() -> void:
+	if shield < 1: 
+		roll = 0
+		thrust = 0
+		pitch = 0
+		return
+	
 	var live_reaction_time := reaction_time
 	
 	# determine if should fire weapon

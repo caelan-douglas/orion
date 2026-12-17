@@ -2,11 +2,19 @@
 
 [ext_resource type="Texture2D" uid="uid://ca0afqx81n7nc" path="res://data/logo.png" id="1_5y33d"]
 [ext_resource type="Script" uid="uid://cdx0wgidks51r" path="res://src/ui/server_join_button.gd" id="1_iad4p"]
-[ext_resource type="Script" uid="uid://b6ic5bnsnqnrf" path="res://src/formatted_label.gd" id="2_dpb82"]
-[ext_resource type="Script" uid="uid://bju7tnosogrk5" path="res://src/display_name_lineedit.gd" id="2_j8xr3"]
+[ext_resource type="Script" uid="uid://b6ic5bnsnqnrf" path="res://src/ui/formatted_label.gd" id="2_dpb82"]
+[ext_resource type="Script" uid="uid://bju7tnosogrk5" path="res://src/ui/display_name_lineedit.gd" id="2_j8xr3"]
 [ext_resource type="AudioStream" uid="uid://d0jqr4nikiltv" path="res://data/audio/blip.ogg" id="3_j8xr3"]
 
 [node name="MainMenu" type="Node" unique_id=1320204257]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1211291905]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [node name="Title" type="TextureRect" parent="." unique_id=1955765170]
 anchors_preset = 8

@@ -6,3 +6,5 @@ extends Node3D
 func _ready() -> void:
 	if for_player:
 		add_to_group(&"spawnpoint_player")
+	else:
+		add_to_group(&"spawnpoint_npc")

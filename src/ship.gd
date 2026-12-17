@@ -29,7 +29,12 @@ var secondary_weapon_heat : int:
 	get:
 		return weapons[1].heat
 
-var shield : int = 100
+var shield : int = 100:
+	set(val):
+		if val < shield:
+			hit_audio.play()
+		shield = val
+		damage_particles.emitting = shield < 35
 var shield_max : int = 100
 
 @onready var hit_audio : AudioStreamPlayer3D = $HitAudio
@@ -50,6 +55,14 @@ func _ready() -> void:
 	
 	if multiplayer.is_server():
 		update_shield()
+	
+	# add server-auth synchronizer for shield
+	var ms : MultiplayerSynchronizer = MultiplayerSynchronizer.new()
+	ms.set_multiplayer_authority(1)
+	ms.replication_config = SceneReplicationConfig.new()
+	ms.replication_config.add_property(^"shield".get_as_property_path())
+	ms.replication_config.property_set_replication_mode(^"shield".get_as_property_path(), SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
+	add_child(ms)
 
 # Only run by server
 @rpc("any_peer", "call_local", "reliable")
@@ -57,25 +70,13 @@ func on_hit() -> void:
 	if multiplayer.get_remote_sender_id() != 1: return
 	
 	if multiplayer.is_server():
-		send_shield_rpc.rpc(shield - 10)
-
-# Only run by server
-@rpc("any_peer", "call_local", "reliable")
-func send_shield_rpc(val : int) -> void:
-	if multiplayer.get_remote_sender_id() != 1: return
-	if val < shield:
-		hit_audio.play()
-	shield = val
-	# TODO: hardcoded
-	if shield < 35:
-		damage_particles.emitting = true
+		shield = shield - 10
 
 func update_shield() -> void:
 	if !multiplayer.is_server(): return
 	
-	shield += 2
+	shield = shield + 2
 	shield = clampi(shield, 0, shield_max)
-	send_shield_rpc.rpc(shield)
 	await get_tree().create_timer(1).timeout
 	update_shield()
 

@@ -23,8 +23,9 @@ func _ready() -> void:
 		_check_terrain()
 	else:
 		# get all player data w. names
-		Context.update_peer_data.rpc_id(1)
-		await Context.player_data_updated
+		if !multiplayer.is_server():
+			Context.update_peer_data.rpc_id(1)
+			await Context.player_data_updated
 		
 		$Name.visible = true
 		$Name.text = Context.player_data[name]["display_name"]
@@ -36,7 +37,7 @@ func _on_body_entered(body : PhysicsBody3D) -> void:
 	if damage_rel_vel < 0.01: return
 	
 	print("YOWCH!!!!")
-	send_shield_rpc.rpc(shield - damage_rel_vel * 55)
+	shield = shield - damage_rel_vel * 55
 
 func go_to_spawn() -> void:
 	var spawnpoint : Node3D = get_tree().get_nodes_in_group(&"spawnpoint_player").pick_random()

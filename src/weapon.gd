@@ -17,20 +17,21 @@ var projectile : PackedScene
 func _ready() -> void:
 	if multiplayer.is_server():
 		_update_heat()
+	
+	# add server-auth synchronizer for heat
+	var ms : MultiplayerSynchronizer = MultiplayerSynchronizer.new()
+	ms.set_multiplayer_authority(1)
+	ms.replication_config = SceneReplicationConfig.new()
+	ms.replication_config.add_property(^"heat".get_as_property_path())
+	ms.replication_config.property_set_replication_mode(^"heat".get_as_property_path(), SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
+	add_child(ms)
 
 func _update_heat() -> void:
 	await get_tree().create_timer(0.5).timeout
 	if Time.get_ticks_msec() - last_fire_time > 600:
 		heat -= 9
 		heat = clampi(heat, 0, 100)
-	send_weapon_heat_rpc.rpc_id(get_multiplayer_authority(), heat)
 	_update_heat()
-
-# Only run by server
-@rpc("any_peer", "call_local", "reliable")
-func send_weapon_heat_rpc(val : int) -> void:
-	if multiplayer.get_remote_sender_id() != 1: return
-	heat = val
 
 # Only run by server
 @rpc("authority", "call_local")
@@ -54,7 +55,6 @@ func fire(dir : Vector3) -> bool:
 	# TODO: different values for different weapons
 	heat += 4
 	heat = clampi(heat, 0, 100)
-	send_weapon_heat_rpc.rpc_id(get_multiplayer_authority(), heat)
 	cooldown = base_cooldown
 	last_fire_time = Time.get_ticks_msec()
 	return true

@@ -26,7 +26,7 @@ func spawn_ship(id : int) -> void:
 	
 	var ship_i := SHIP.instantiate() as Ship
 	ship_i.name = str(id)
-	ship_i.display_name = Context.player_data[id]["display_name"]
+	ship_i.display_name = Context.player_data[str(id)]["display_name"]
 	add_child(ship_i)
 
 func delete_ship(id : int) -> void:

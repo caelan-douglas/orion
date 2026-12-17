@@ -2,10 +2,12 @@ extends Node
 signal player_data_updated
 
 var is_using_controller : bool
-var player : PlayerShip
 var display_name : String = "Pilot %s" % [randi_range(0, 1024)]
 # TODO: only on server right now
 var player_data : Dictionary = {}
+
+var player : PlayerShip
+var wave_handler : WaveHandler
 
 ## Call to server to get data for a given peer id
 @rpc("any_peer", "call_remote", "reliable")

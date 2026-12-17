@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://c52c0ugp626tx"]
 
 [ext_resource type="Script" uid="uid://b6csstjgn6hbl" path="res://src/world.gd" id="1_dogj6"]
+[ext_resource type="Script" uid="uid://xavsgwysnk42" path="res://data/scene/wave_handler.gd" id="2_24wfo"]
 [ext_resource type="PackedScene" uid="uid://u6c4sdvul4l8" path="res://data/scene/camera.tscn" id="2_dogj6"]
 [ext_resource type="Environment" uid="uid://b6xx46ymma77w" path="res://data/default_environment.tres" id="2_x8gyc"]
 [ext_resource type="Script" uid="uid://xtsjixuv1dgg" path="res://src/clouds.gd" id="3_24wfo"]
-[ext_resource type="PackedScene" uid="uid://5sqsvvg0m0ux" path="res://data/ship/ship.tscn" id="4_tvnvu"]
-[ext_resource type="Script" uid="uid://x5kb78g5h2uk" path="res://src/npc_ship.gd" id="5_l016q"]
 [ext_resource type="PackedScene" uid="uid://bbgjr8qcsv6ay" path="res://data/scene/ui/hud.tscn" id="8_dogj6"]
 [ext_resource type="Script" uid="uid://bu0f7r2x1kssm" path="res://src/spawnpoint.gd" id="8_k5vj1"]
 [ext_resource type="Shader" uid="uid://c35rsia21ekcl" path="res://data/shaders/base.gdshader" id="9_ply8b"]
@@ -74,8 +73,11 @@ shader_parameter/uv2_offset = Vector3(0, 0, 0)
 script = ExtResource("1_dogj6")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=2031636542]
-_spawnable_scenes = PackedStringArray("uid://5sqsvvg0m0ux", "uid://eljip0eqjn6u")
+_spawnable_scenes = PackedStringArray("uid://5sqsvvg0m0ux", "uid://b7rsmft8v6dcy", "uid://eljip0eqjn6u")
 spawn_path = NodePath("..")
+
+[node name="WaveHandler" type="Node" parent="." unique_id=1267368445]
+script = ExtResource("2_24wfo")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1018385031]
 environment = ExtResource("2_x8gyc")
@@ -102,6 +104,36 @@ directional_shadow_pancake_size = 128.0
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 209.36519, 42.57286)
 script = ExtResource("8_k5vj1")
 
+[node name="NPCSpawnpoint" type="Marker3D" parent="." unique_id=1972683471]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -123.60573, 209.36519, 92.12085)
+script = ExtResource("8_k5vj1")
+for_player = false
+
+[node name="NPCSpawnpoint2" type="Marker3D" parent="." unique_id=722886260]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 105.512146, 209.36519, 93.988396)
+script = ExtResource("8_k5vj1")
+for_player = false
+
+[node name="NPCSpawnpoint3" type="Marker3D" parent="." unique_id=968456205]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 205.45197, 73.65452, -135.97705)
+script = ExtResource("8_k5vj1")
+for_player = false
+
+[node name="NPCSpawnpoint4" type="Marker3D" parent="." unique_id=1654341308]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 205.45197, 73.65452, -85.83947)
+script = ExtResource("8_k5vj1")
+for_player = false
+
+[node name="NPCSpawnpoint5" type="Marker3D" parent="." unique_id=1532962783]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 205.45197, 28.485283, -135.97705)
+script = ExtResource("8_k5vj1")
+for_player = false
+
+[node name="NPCSpawnpoint6" type="Marker3D" parent="." unique_id=347130462]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 205.45197, 28.485283, -85.83947)
+script = ExtResource("8_k5vj1")
+for_player = false
+
 [node name="ReflectionProbe" type="ReflectionProbe" parent="." unique_id=317568719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 255, 0)
 size = Vector3(2048, 512, 2048)
@@ -119,30 +151,6 @@ texture_filter = 0
 texture = SubResource("NoiseTexture2D_r03hf")
 script = ExtResource("3_24wfo")
 cloud_speed = 1.5
-
-[node name="Ship2" parent="." unique_id=352365302 instance=ExtResource("4_tvnvu")]
-transform = Transform3D(-0.93495, 0, -0.354781, 0, 1, 0, 0.354781, 0, -0.93495, -5.82013, 24.9382, -139.276)
-script = ExtResource("5_l016q")
-
-[node name="Ship4" parent="." unique_id=1085335421 instance=ExtResource("4_tvnvu")]
-transform = Transform3D(0.748262, 0, 0.663405, 0, 1, 0, -0.663405, 0, 0.748262, 58.0951, 49.8764, -17.0728)
-script = ExtResource("5_l016q")
-
-[node name="Ship5" parent="." unique_id=975986779 instance=ExtResource("4_tvnvu")]
-transform = Transform3D(0.748262, 0, 0.663405, 0, 1, 0, -0.663405, 0, 0.748262, 51.7336, 49.8764, -8.29694)
-script = ExtResource("5_l016q")
-
-[node name="Ship6" parent="." unique_id=28202090 instance=ExtResource("4_tvnvu")]
-transform = Transform3D(-0.343382, 0, 0.939196, 0, 1, 0, -0.939196, 0, -0.343382, 159.834, 139.05, -125.507)
-script = ExtResource("5_l016q")
-
-[node name="Ship7" parent="." unique_id=569165819 instance=ExtResource("4_tvnvu")]
-transform = Transform3D(-0.343382, 0, 0.939196, 0, 1, 0, -0.939196, 0, -0.343382, 165.671, 139.05, -116.374)
-script = ExtResource("5_l016q")
-
-[node name="Ship3" parent="." unique_id=2001249407 instance=ExtResource("4_tvnvu")]
-transform = Transform3D(-0.93495, 0, -0.354781, 0, 1, 0, 0.354781, 0, -0.93495, 3.24111, 24.9382, -145.224)
-script = ExtResource("5_l016q")
 
 [node name="HUD" parent="." unique_id=2084864968 instance=ExtResource("8_dogj6")]
 
