@@ -30,7 +30,7 @@ size = Vector2(2048, 2048)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fdexj"]
 render_priority = 0
 shader = ExtResource("9_ply8b")
-shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/albedo = Color(0.6792652, 0.7261793, 0.842415, 1)
 shader_parameter/emission = Color(0, 0, 0, 1)
 shader_parameter/texture_albedo = ExtResource("10_nvvnh")
 shader_parameter/metallic = 0.0

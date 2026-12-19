@@ -14,13 +14,13 @@ properties/1/replication_mode = 2
 size = Vector2(32, 32)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_7twl3"]
-radius = 0.2
+radius = 0.3
 
 [node name="Projectile" type="Node3D" unique_id=1849457779]
 script = ExtResource("1_aigmi")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=46456885]
-delta_interval = 0.333
+delta_interval = 1.0
 replication_config = SubResource("SceneReplicationConfig_in13i")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1700470308]

@@ -11,8 +11,10 @@ config_version=5
 [application]
 
 config/name="Orion"
-config/version="beta 0.1.0"
+config/version="beta 0.1.1"
 run/main_scene="uid://ds120oui5twv4"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Orion"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
@@ -22,6 +24,7 @@ config/icon="res://icon.svg"
 
 Context="*res://src/context.gd"
 NetworkManager="*res://src/network_manager.gd"
+Data="*uid://dkhbgpo1upjln"
 
 [debug]
 

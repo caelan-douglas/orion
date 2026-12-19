@@ -7,6 +7,8 @@ const SHIP := preload("res://data/ship/ship.tscn")
 func _ready() -> void:
 	if multiplayer.is_server():
 		_on_host()
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _on_host() -> void:
 	multiplayer.peer_connected.connect(_on_peer_connected)

@@ -32,11 +32,15 @@ var secondary_weapon_heat : int:
 var shield : int = 100:
 	set(val):
 		if val < shield:
-			hit_audio.play()
+			if hit_audio:
+				hit_audio.play()
 		shield = val
-		damage_particles.emitting = shield < 35
+		if damage_particles:
+			damage_particles.emitting = shield < 35
 var shield_max : int = 100
 
+# server-auth synchronizer for shield
+@onready var server_synchronizer : MultiplayerSynchronizer = MultiplayerSynchronizer.new()
 @onready var hit_audio : AudioStreamPlayer3D = $HitAudio
 @onready var raycast_ground : RayCast3D = $GroundCast
 @onready var damage_particles : GPUParticles3D = $DamageParticles
@@ -56,13 +60,11 @@ func _ready() -> void:
 	if multiplayer.is_server():
 		update_shield()
 	
-	# add server-auth synchronizer for shield
-	var ms : MultiplayerSynchronizer = MultiplayerSynchronizer.new()
-	ms.set_multiplayer_authority(1)
-	ms.replication_config = SceneReplicationConfig.new()
-	ms.replication_config.add_property(^"shield".get_as_property_path())
-	ms.replication_config.property_set_replication_mode(^"shield".get_as_property_path(), SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
-	add_child(ms)
+	server_synchronizer.set_multiplayer_authority(1)
+	server_synchronizer.replication_config = SceneReplicationConfig.new()
+	server_synchronizer.replication_config.add_property(^"shield".get_as_property_path())
+	server_synchronizer.replication_config.property_set_replication_mode(^"shield".get_as_property_path(), SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
+	add_child(server_synchronizer)
 
 # Only run by server
 @rpc("any_peer", "call_local", "reliable")
@@ -94,13 +96,14 @@ func _physics_process(delta: float) -> void:
 	_check_raycasts()
 
 func _move() -> void:
-	addl_accel = clampf(_get_airspeed() * 1000, 0, 40000)
-	apply_force(-basis.z * thrust * (accel_force + addl_accel))
-	apply_torque(basis.x * pitch * pitch_force)
-	apply_torque(-basis.z * roll * (roll_force * _get_airspeed() / roll_airspeed_div))
-	
-	#gravity_scale = clampf((-_get_airspeed()/40) + 1, 0.6, 1)
-	linear_damp = pow(_get_airspeed(), 2) / drag
+	if shield > 0:
+		addl_accel = clampf(_get_airspeed() * 1000, 0, 40000)
+		apply_force(-basis.z * thrust * (accel_force + addl_accel))
+		apply_torque(basis.x * pitch * pitch_force)
+		apply_torque(-basis.z * roll * (roll_force * _get_airspeed() / roll_airspeed_div))
+		linear_damp = pow(_get_airspeed(), 2) / drag
+	else:
+		linear_damp = 0
 
 func _check_raycasts() -> void:
 	if raycast_ground.is_colliding() and _get_airspeed() > 10:

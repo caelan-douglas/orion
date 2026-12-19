@@ -1,9 +1,14 @@
 extends Ship
 class_name PlayerShip
 
+var friend_overlay_scene : PackedScene = preload("res://data/scene/ui/player_overlay.tscn")
+
 const AIM_RANGE : float = 0.2
 var near_terrain : bool = false
 var last_velocity : Vector3 = Vector3.ZERO
+
+var aim_sensitivity : float = 0.0175
+var crosshair_pos : Vector2 = Vector2.ZERO
 
 @onready var _terrain_area : Area3D = $TerrainArea
 
@@ -17,6 +22,9 @@ func _ready() -> void:
 	
 	body_entered.connect(_on_body_entered)
 	
+	for w in weapons:
+		w.init_synchronizer()
+	
 	if is_multiplayer_authority():
 		$Crosshair.visible = true
 		Context.player = self
@@ -27,8 +35,11 @@ func _ready() -> void:
 			Context.update_peer_data.rpc_id(1)
 			await Context.player_data_updated
 		
-		$Name.visible = true
-		$Name.text = Context.player_data[name]["display_name"]
+		var overlay := friend_overlay_scene.instantiate() as PlayerOverlay
+		overlay.friend_id = str(get_multiplayer_authority())
+		overlay.friend_display_name = Context.player_data[name]["display_name"]
+		overlay.ship = self
+		Context.hud.add_child(overlay)
 
 func _on_body_entered(body : PhysicsBody3D) -> void:
 	if !multiplayer.is_server(): return
@@ -78,8 +89,8 @@ func _handle_input() -> void:
 			weapon_dir += transform.basis.y * Input.get_axis("aim_down", "aim_up") * AIM_RANGE
 			weapon_dir += transform.basis.x * Input.get_axis("aim_left", "aim_right") * AIM_RANGE
 		else:
-			weapon_dir += transform.basis.y * -mouse_input_strength().y * AIM_RANGE
-			weapon_dir += transform.basis.x * mouse_input_strength().x * AIM_RANGE
+			weapon_dir += transform.basis.y * crosshair_pos.y * AIM_RANGE
+			weapon_dir += transform.basis.x * crosshair_pos.x * AIM_RANGE
 		# update visual
 		if $Crosshair:
 			$Crosshair.global_position = global_position + (weapon_dir * 35)
@@ -93,7 +104,8 @@ func _handle_input() -> void:
 			if weapon.weapon_rank == Weapon.Rank.SECONDARY:
 				weapon.fire.rpc_id(1, weapon_dir)
 
-func mouse_input_strength(deadzone : float = 6) -> Vector2:
-	var raw : Vector2 = get_viewport().get_mouse_position() / get_viewport().get_visible_rect().size - Vector2(0.5, 0.5)
-	raw *= deadzone
-	return raw.clamp(Vector2(-1, -1), Vector2(1, 1))
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		crosshair_pos.x += event.relative.x * aim_sensitivity
+		crosshair_pos.y += -event.relative.y * aim_sensitivity
+		crosshair_pos = crosshair_pos.clamp(Vector2(-1, -1), Vector2(1, 1))

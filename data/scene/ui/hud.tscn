@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bbgjr8qcsv6ay"]
 
 [ext_resource type="Theme" uid="uid://bpsp8hu86mefr" path="res://data/default_theme.tres" id="1_fgsk2"]
+[ext_resource type="Script" uid="uid://dn145antuokjx" path="res://src/ui/hud.gd" id="1_w6co1"]
 [ext_resource type="Script" uid="uid://67exllxrypee" path="res://src/ui/debug_display.gd" id="2_tc8fk"]
 [ext_resource type="FontFile" uid="uid://dwc14rpwim6yo" path="res://data/font/cdpixelserif.ttf" id="3_aslbe"]
 [ext_resource type="StyleBox" uid="uid://bttwgf7admla4" path="res://data/theme/hud_panel_top.tres" id="4_aslbe"]
@@ -19,6 +20,7 @@ border_width_bottom = 2
 border_color = Color(0, 0, 0, 0)
 
 [node name="HUD" type="CanvasLayer" unique_id=2084864968]
+script = ExtResource("1_w6co1")
 
 [node name="DebugDisplay" type="Label" parent="." unique_id=1213192335]
 offset_left = 4.0
@@ -56,14 +58,14 @@ vertical_alignment = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -165.0
-offset_right = 165.0
+offset_left = -125.0
+offset_right = 125.0
 offset_bottom = 15.0
 grow_horizontal = 2
 theme_override_styles/panel = ExtResource("4_aslbe")
 
 [node name="Hbox" type="HBoxContainer" parent="Top" unique_id=296983005]
-custom_minimum_size = Vector2(330, 0)
+custom_minimum_size = Vector2(285, 0)
 layout_mode = 2
 alignment = 1
 
@@ -88,6 +90,7 @@ value = 100.0
 rounded = true
 show_percentage = false
 script = ExtResource("4_hflw7")
+under_value = 25
 
 [node name="Hbox2" type="HBoxContainer" parent="Top/Hbox" unique_id=1799763853]
 layout_mode = 2
@@ -129,7 +132,7 @@ over_value = 60
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("3_aslbe")
-text = "WEAPONS HEAT"
+text = "WEAP. HEAT"
 
 [node name="Bottom" type="PanelContainer" parent="." unique_id=2039089794]
 anchors_preset = 7
@@ -157,6 +160,7 @@ text = "LEFT 5"
 script = ExtResource("7_ysrhe")
 
 [node name="TerrainLabel" type="RichTextLabel" parent="Bottom/Hbox" unique_id=1649953971]
+visible = false
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -168,7 +172,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 script = ExtResource("7_hflw7")
 
-[node name="Blip" type="AudioStreamPlayer" parent="Bottom" unique_id=980132726]
+[node name="Blip" type="AudioStreamPlayer" parent="Bottom/Hbox/TerrainLabel" unique_id=980132726]
 stream = ExtResource("8_okbr2")
 volume_db = -6.0
 pitch_scale = 1.3

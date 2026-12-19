@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://eija55q66ete"]
+
+[ext_resource type="Script" uid="uid://cqr33ye72ttxt" path="res://src/player_overlay.gd" id="1_hmdyk"]
+[ext_resource type="FontFile" uid="uid://dwc14rpwim6yo" path="res://data/font/cdpixelserif.ttf" id="2_0fwp5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7twl3"]
+bg_color = Color(0, 0, 0, 0.36078432)
+
+[node name="FriendOverlay" type="MarginContainer" unique_id=1361272312]
+modulate = Color(1, 1, 1, 0.627451)
+z_index = -1
+offset_right = 48.0
+offset_bottom = 15.0
+script = ExtResource("1_hmdyk")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1539904048]
+custom_minimum_size = Vector2(48, 7)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_7twl3")
+step = 1.0
+value = 100.0
+rounded = true
+show_percentage = false
+
+[node name="Label" type="Label" parent="." unique_id=1089776572]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_fonts/font = ExtResource("2_0fwp5")
+text = "Name"
+horizontal_alignment = 1

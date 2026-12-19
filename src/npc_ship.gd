@@ -13,6 +13,10 @@ var flying_style : FlyingStyle = FlyingStyle.TARGET
 @onready var fire_area : Area3D = $FireArea
 @onready var collision_area : Area3D = $CollisionArea
 
+func _init() -> void:
+	shield = 40
+	shield_max = 40
+
 func _ready() -> void:
 	super()
 	add_to_group(&"npc_ships")
@@ -20,6 +24,9 @@ func _ready() -> void:
 	_find_target()
 	for weapon in weapons:
 		weapon.base_cooldown = 16
+	
+	# reduced shield sync rate for npc ships
+	server_synchronizer.delta_interval = 0.33
 
 func update_shield() -> void:
 	# dont regen on npc ships
@@ -59,7 +66,7 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 
 func _control() -> void:
-	if shield < 1: 
+	if target == null || !target.is_inside_tree(): 
 		roll = 0
 		thrust = 0
 		pitch = 0

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b0th0cipe8hd0"]
+
+[ext_resource type="FontFile" uid="uid://du2qjd0c4hwjl" path="res://data/font/cdpixelbig.ttf" id="1_ycvix"]
+
+[node name="ServerEntry" type="PanelContainer" unique_id=212580359]
+
+[node name="Hbox" type="HBoxContainer" parent="." unique_id=294201559]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Hbox" unique_id=1430550871]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_ycvix")
+text = "Server Name"
+
+[node name="Players" type="Label" parent="Hbox" unique_id=1236896366]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ycvix")
+text = "0 online"
+
+[node name="Join" type="Button" parent="Hbox" unique_id=838905054]
+layout_mode = 2
+text = "Join!!!!"

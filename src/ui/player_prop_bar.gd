@@ -2,7 +2,8 @@ extends ProgressBar
 
 @export var prop : String = "shield"
 @export var over_value : int = -1
-@export var over_colour : Color = Color.RED
+@export var under_value : int = -1
+@export var over_under_colour : Color = Color.RED
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -12,4 +13,7 @@ func _process(delta: float) -> void:
 	self_modulate = Color.WHITE
 	if over_value > 0:
 		if value > over_value:
-			self_modulate = over_colour
+			self_modulate = over_under_colour
+	if under_value > 0:
+		if value < under_value:
+			self_modulate = over_under_colour

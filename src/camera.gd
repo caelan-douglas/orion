@@ -19,7 +19,7 @@ func _physics_process(delta: float) -> void:
 	fov = lerpf(fov, clampf(target.linear_velocity.length() * 2, fov_min, fox_max), 0.1)
 	
 	global_position = global_position.lerp(target.global_position + target.basis * offset, 0.16)
-	var camTransform : Quaternion = Quaternion(transform.basis)
-	var tarTransform : Quaternion = Quaternion(target.transform.basis)
-	var slerped : Quaternion = camTransform.slerp(tarTransform, 0.16)
+	var cam_transform : Quaternion = Quaternion(transform.basis)
+	var tar_transform : Quaternion = Quaternion(target.transform.basis)
+	var slerped : Quaternion = cam_transform.slerp(tar_transform, 0.16)
 	transform.basis = Basis(slerped)

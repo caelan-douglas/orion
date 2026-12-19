@@ -8,6 +8,7 @@ var player_data : Dictionary = {}
 
 var player : PlayerShip
 var wave_handler : WaveHandler
+var hud : HUD
 
 ## Call to server to get data for a given peer id
 @rpc("any_peer", "call_remote", "reliable")

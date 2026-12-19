@@ -6,7 +6,6 @@ enum Rank {
 	SECONDARY
 }
 
-var ship : Ship
 var weapon_rank : Rank = Rank.PRIMARY
 var base_cooldown : int = 8
 var cooldown : int = 0
@@ -17,7 +16,8 @@ var projectile : PackedScene
 func _ready() -> void:
 	if multiplayer.is_server():
 		_update_heat()
-	
+
+func init_synchronizer() -> void:
 	# add server-auth synchronizer for heat
 	var ms : MultiplayerSynchronizer = MultiplayerSynchronizer.new()
 	ms.set_multiplayer_authority(1)
