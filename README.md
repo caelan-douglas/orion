@@ -1,4 +1,4 @@
-<img src="data/logo.png" width="50%" height="auto" style="image-rendering: pixelated;">
+<img src="data/~project_exclude/logo_6x.png" width="50%" height="auto" style="image-rendering: pixelated;">
 
 ## About
 Open-source online co-op dogfighting game! :)
