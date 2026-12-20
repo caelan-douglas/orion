@@ -8,14 +8,15 @@ enum FlyingStyle {
 var target : Node3D
 var reaction_time : float = 0.4
 var near_reaction_time : float = 0.8
-var retarget_time : float = 5
+var null_target_retarget_time : float = 0.5
+var retarget_time : float = 20
 var flying_style : FlyingStyle = FlyingStyle.TARGET
 @onready var fire_area : Area3D = $FireArea
 @onready var collision_area : Area3D = $CollisionArea
 
 func _init() -> void:
-	shield = 40
-	shield_max = 40
+	shield = 30
+	shield_max = 30
 
 func _ready() -> void:
 	super()
@@ -40,7 +41,7 @@ func go_to_spawn() -> void:
 func _find_target() -> void:
 	if !multiplayer.is_server(): return
 	
-	await get_tree().create_timer(retarget_time).timeout
+	await get_tree().create_timer(retarget_time if target != null else null_target_retarget_time).timeout
 	
 	var players : Array = get_tree().get_nodes_in_group(&"players")
 	if players.size() < 1:

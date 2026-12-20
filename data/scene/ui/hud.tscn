@@ -6,13 +6,14 @@
 [ext_resource type="FontFile" uid="uid://dwc14rpwim6yo" path="res://data/font/cdpixelserif.ttf" id="3_aslbe"]
 [ext_resource type="StyleBox" uid="uid://bttwgf7admla4" path="res://data/theme/hud_panel_top.tres" id="4_aslbe"]
 [ext_resource type="Script" uid="uid://c57n8y7x513fg" path="res://src/ui/player_prop_bar.gd" id="4_hflw7"]
+[ext_resource type="PackedScene" uid="uid://c5ha3pi78o63j" path="res://data/scene/ui/dialogue_interface.tscn" id="5_1wrv8"]
 [ext_resource type="StyleBox" uid="uid://cuco0gij61qtb" path="res://data/theme/hud_panel_bottom.tres" id="6_hflw7"]
 [ext_resource type="Script" uid="uid://c1pnfxivv4eo2" path="res://src/ui/terrain_ui.gd" id="7_hflw7"]
 [ext_resource type="Script" uid="uid://cx76jfqcary7l" path="res://src/ui/wave_label.gd" id="7_ysrhe"]
 [ext_resource type="AudioStream" uid="uid://d0jqr4nikiltv" path="res://data/audio/blip.ogg" id="8_okbr2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_24wfo"]
-bg_color = Color(0.99999994, 0.48386198, 0.23921087, 1)
+bg_color = Color(0.9537696, 0.7301903, 0, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -53,6 +54,11 @@ text = "[pulse freq=1.5 ease=-100]SERVER"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="DialoguePanel" parent="." unique_id=347033023 instance=ExtResource("5_1wrv8")]
+visible = false
+offset_top = 19.0
+offset_bottom = 46.0
 
 [node name="Top" type="PanelContainer" parent="." unique_id=2138012356]
 anchors_preset = 5

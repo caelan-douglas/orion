@@ -3,27 +3,54 @@
 [ext_resource type="Script" uid="uid://b6csstjgn6hbl" path="res://src/world.gd" id="1_dogj6"]
 [ext_resource type="Script" uid="uid://xavsgwysnk42" path="res://data/scene/wave_handler.gd" id="2_24wfo"]
 [ext_resource type="PackedScene" uid="uid://u6c4sdvul4l8" path="res://data/scene/camera.tscn" id="2_dogj6"]
-[ext_resource type="Environment" uid="uid://b6xx46ymma77w" path="res://data/default_environment.tres" id="2_x8gyc"]
 [ext_resource type="Script" uid="uid://xtsjixuv1dgg" path="res://src/clouds.gd" id="3_24wfo"]
 [ext_resource type="PackedScene" uid="uid://nrogp80imjoe" path="res://data/scene/ui/pause_hud.tscn" id="3_dogj6"]
+[ext_resource type="FastNoiseLite" uid="uid://df3thfjfcd6du" path="res://data/noise/cloud_noise.tres" id="7_x8gyc"]
 [ext_resource type="PackedScene" uid="uid://bbgjr8qcsv6ay" path="res://data/scene/ui/hud.tscn" id="8_dogj6"]
 [ext_resource type="Script" uid="uid://bu0f7r2x1kssm" path="res://src/spawnpoint.gd" id="8_k5vj1"]
+[ext_resource type="Shader" uid="uid://n4raqh3jjioh" path="res://data/shaders/unshaded_dithered.gdshader" id="8_x8gyc"]
 [ext_resource type="Shader" uid="uid://c35rsia21ekcl" path="res://data/shaders/base.gdshader" id="9_ply8b"]
-[ext_resource type="Texture2D" uid="uid://bkq2v0mb57me0" path="res://data/textures/grass.png" id="10_nvvnh"]
+[ext_resource type="Shader" uid="uid://cjp4bpr2u7pwr" path="res://data/shader/sky.gdshader" id="9_x8gyc"]
+[ext_resource type="Texture2D" uid="uid://cw7qaispx88dm" path="res://data/textures/checker.png" id="10_24wfo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_24wfo"]
+shader = ExtResource("9_x8gyc")
+shader_parameter/albedo = Color(0.3329641, 0.31162518, 0.5598442, 1)
+
+[sub_resource type="Sky" id="Sky_8bx0y"]
+sky_material = SubResource("ShaderMaterial_24wfo")
+radiance_size = 0
+
+[sub_resource type="Environment" id="Environment_tvnvu"]
+background_mode = 2
+background_color = Color(0.60568607, 0.7733099, 0.87160593, 1)
+sky = SubResource("Sky_8bx0y")
+tonemap_mode = 2
+tonemap_white = 2.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_j1fxc"]
+size = Vector2(2048, 2048)
 
 [sub_resource type="Gradient" id="Gradient_61dwt"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.38599348)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+offsets = PackedFloat32Array(0.3559322, 0.43008474)
+colors = PackedColorArray(1, 1, 1, 0.50980395, 0, 0, 0, 0)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_r03hf"]
-seed = 420
-frequency = 0.02
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_r03hf"]
-noise = SubResource("FastNoiseLite_r03hf")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_l016q"]
+noise = ExtResource("7_x8gyc")
 color_ramp = SubResource("Gradient_61dwt")
 in_3d_space = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yeamt"]
+render_priority = 0
+shader = ExtResource("8_x8gyc")
+shader_parameter/albedo = Color(0.7385737, 0.79775584, 0.95897895, 1)
+shader_parameter/texture_albedo = SubResource("NoiseTexture2D_l016q")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dogj6"]
+render_priority = 0
+shader = ExtResource("8_x8gyc")
+shader_parameter/albedo = Color(0.27966407, 0.26277626, 0.5804652, 1)
+shader_parameter/texture_albedo = SubResource("NoiseTexture2D_l016q")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_gqjqf"]
 size = Vector2(2048, 2048)
@@ -31,14 +58,14 @@ size = Vector2(2048, 2048)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fdexj"]
 render_priority = 0
 shader = ExtResource("9_ply8b")
-shader_parameter/albedo = Color(0.6792652, 0.7261793, 0.842415, 1)
+shader_parameter/albedo = Color(1, 1, 1, 1)
 shader_parameter/emission = Color(0, 0, 0, 1)
-shader_parameter/texture_albedo = ExtResource("10_nvvnh")
+shader_parameter/texture_albedo = ExtResource("10_24wfo")
 shader_parameter/metallic = 0.0
 shader_parameter/roughness = 1.0
 shader_parameter/alpha_clip = 1.0
 shader_parameter/alpha_dither = false
-shader_parameter/uv1_scale = Vector3(200, 200, 200)
+shader_parameter/uv1_scale = Vector3(32, 32, 32)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(0, 0, 0)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
@@ -85,26 +112,44 @@ spawn_path = NodePath("..")
 [node name="WaveHandler" type="Node" parent="." unique_id=1267368445]
 script = ExtResource("2_24wfo")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1018385031]
-environment = ExtResource("2_x8gyc")
+[node name="ReflectionProbe" type="ReflectionProbe" parent="." unique_id=317568719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 255, 0)
+size = Vector3(2048, 512, 2048)
+origin_offset = Vector3(0, -192, 0)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=935305109]
-transform = Transform3D(0.30469817, -0.35726425, 0.8829053, -0.94529134, -4.1319986e-08, 0.3262281, -0.1165496, -0.93400335, -0.3377188, 0, 0, 0)
-light_color = Color(1, 0.68447334, 0.7198933, 1)
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1574707697]
+environment = SubResource("Environment_tvnvu")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1274969115]
+transform = Transform3D(-0.8804773, 0.2196199, -0.42015076, -7.450581e-09, 0.88622904, 0.46324703, 0.47408807, 0.4078785, -0.78030473, 0, 0, 0)
+light_color = Color(0.48488706, 0.5371885, 0.82724434, 1)
 light_energy = 1.5
 directional_shadow_mode = 0
 
-[node name="Shadow" type="DirectionalLight3D" parent="." unique_id=634763285]
-transform = Transform3D(0.9999999, 0, 0, 0, -4.3711385e-08, 1, 0, -0.9999999, -4.371139e-08, 0, 51.544445, 0)
-light_energy = 0.075
-light_specular = 0.0
-shadow_enabled = true
-shadow_blur = 0.0
-directional_shadow_mode = 1
-directional_shadow_blend_splits = true
-directional_shadow_fade_start = 0.6
-directional_shadow_max_distance = 1024.0
-directional_shadow_pancake_size = 128.0
+[node name="Clouds" type="MeshInstance3D" parent="." unique_id=573919555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 128, 0)
+layers = 4
+mesh = SubResource("PlaneMesh_j1fxc")
+surface_material_override/0 = SubResource("ShaderMaterial_yeamt")
+script = ExtResource("3_24wfo")
+_noise_tex = SubResource("NoiseTexture2D_l016q")
+
+[node name="CloudsShadow" type="MeshInstance3D" parent="." unique_id=1961571387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+layers = 4
+mesh = SubResource("PlaneMesh_j1fxc")
+surface_material_override/0 = SubResource("ShaderMaterial_dogj6")
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=2042732781]
+mesh = SubResource("PlaneMesh_gqjqf")
+surface_material_override/0 = SubResource("ShaderMaterial_fdexj")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=1324391174]
+collision_layer = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=1913863199]
+transform = Transform3D(0.997906, 0, 0, 0, 0.997906, 0, 0, 0, 0.997906, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_i763m")
 
 [node name="Spawnpoint" type="Marker3D" parent="." unique_id=1335194921]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 209.36519, 42.57286)
@@ -140,36 +185,10 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 205.
 script = ExtResource("8_k5vj1")
 for_player = false
 
-[node name="ReflectionProbe" type="ReflectionProbe" parent="." unique_id=317568719]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 255, 0)
-size = Vector3(2048, 512, 2048)
-origin_offset = Vector3(0, -192, 0)
-
 [node name="Camera" parent="." unique_id=1336777514 instance=ExtResource("2_dogj6")]
 transform = Transform3D(-0.9195212, -0.094781294, -0.3814411, 0, 0.97048813, -0.24114895, 0.39304045, -0.22174157, -0.8923844, -74.965256, 2.746461, -327.4711)
 
-[node name="Clouds" type="Sprite3D" parent="." unique_id=212084750]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 128, 0)
-modulate = Color(1, 1, 1, 0.73333335)
-pixel_size = 4.0
-alpha_cut = 1
-texture_filter = 0
-texture = SubResource("NoiseTexture2D_r03hf")
-script = ExtResource("3_24wfo")
-cloud_speed = 1.5
-
 [node name="stuff" type="Node" parent="." unique_id=789996341]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="stuff" unique_id=2042732781]
-mesh = SubResource("PlaneMesh_gqjqf")
-surface_material_override/0 = SubResource("ShaderMaterial_fdexj")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="stuff/MeshInstance3D" unique_id=1324391174]
-collision_layer = 5
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="stuff/MeshInstance3D/StaticBody3D" unique_id=1913863199]
-transform = Transform3D(0.997906, 0, 0, 0, 0.997906, 0, 0, 0, 0.997906, 0, -0.5, 0)
-shape = SubResource("BoxShape3D_i763m")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="stuff" unique_id=1506870791]
 transform = Transform3D(15.8427, 0, 0, 0, 103.77, 0, 0, 0, 15.8427, 50.3701, 0, -44.3947)

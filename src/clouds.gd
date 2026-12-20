@@ -1,7 +1,7 @@
-extends Sprite3D
+extends Node3D
 
 @export var cloud_speed : float = 1
-@onready var _noise_tex : NoiseTexture2D = texture
+@export var _noise_tex : NoiseTexture2D
 @onready var _noise : FastNoiseLite = _noise_tex.noise
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

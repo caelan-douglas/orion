@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://eljip0eqjn6u"]
 
 [ext_resource type="Script" uid="uid://d23iku242wrse" path="res://src/projectile.gd" id="1_aigmi"]
+[ext_resource type="Shader" uid="uid://n4raqh3jjioh" path="res://data/shaders/unshaded_dithered.gdshader" id="2_rd7lk"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_in13i"]
 properties/0/path = NodePath(".:global_position")
@@ -10,11 +11,17 @@ properties/1/path = NodePath(".:dir")
 properties/1/spawn = true
 properties/1/replication_mode = 2
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_yi2x7"]
-size = Vector2(32, 32)
-
 [sub_resource type="SphereShape3D" id="SphereShape3D_7twl3"]
-radius = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yeamt"]
+render_priority = 0
+shader = ExtResource("2_rd7lk")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_7twl3"]
+material = SubResource("ShaderMaterial_yeamt")
+radial_segments = 4
+rings = 1
 
 [node name="Projectile" type="Node3D" unique_id=1849457779]
 script = ExtResource("1_aigmi")
@@ -23,12 +30,12 @@ script = ExtResource("1_aigmi")
 delta_interval = 1.0
 replication_config = SubResource("SceneReplicationConfig_in13i")
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1700470308]
-billboard = 1
-texture = SubResource("PlaceholderTexture2D_yi2x7")
-
 [node name="Raycast" type="ShapeCast3D" parent="." unique_id=1364483211]
 shape = SubResource("SphereShape3D_7twl3")
 target_position = Vector3(0, 0, 0)
 collision_mask = 3
 debug_shape_custom_color = Color(0.777709, 0, 0.347896, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1244011402]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_7twl3")

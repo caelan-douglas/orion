@@ -4,6 +4,6 @@ extends Button
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	join_address.text_changed.connect(NetworkManager.set_address)
-	#host_button.pressed.connect(NetworkManager.host_server)
-	pressed.connect(NetworkManager.join_server)
+	join_address.text_changed.connect(NetworkHandler.set_address)
+	#host_button.pressed.connect(NetworkHandler.host_server)
+	pressed.connect(NetworkHandler.join_server)

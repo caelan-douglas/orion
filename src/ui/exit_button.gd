@@ -6,5 +6,5 @@ func _ready() -> void:
 	pressed.connect(_on_pressed)
 
 func _on_pressed() -> void:
-	NetworkManager.leave_server()
+	NetworkHandler.leave_server()
 	get_tree().change_scene_to_file("res://data/scene/main_menu.tscn")

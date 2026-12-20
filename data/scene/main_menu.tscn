@@ -10,6 +10,7 @@
 [ext_resource type="FontFile" uid="uid://du2qjd0c4hwjl" path="res://data/font/cdpixelbig.ttf" id="6_mhngx"]
 [ext_resource type="Shader" uid="uid://cjp4bpr2u7pwr" path="res://data/shader/sky.gdshader" id="8_7encc"]
 [ext_resource type="Script" uid="uid://xtsjixuv1dgg" path="res://src/clouds.gd" id="9_mhngx"]
+[ext_resource type="Shader" uid="uid://n4raqh3jjioh" path="res://data/shaders/unshaded_dithered.gdshader" id="10_0euq3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7twl3"]
 bg_color = Color(6.617978e-08, 0.08679656, 0.1812402, 1)
@@ -24,31 +25,40 @@ anti_aliasing = false
 shader = ExtResource("8_7encc")
 shader_parameter/albedo = Color(0.10398298, 0.12164407, 0.2581859, 1)
 
-[sub_resource type="Sky" id="Sky_8bx0y"]
+[sub_resource type="Sky" id="Sky_0euq3"]
 sky_material = SubResource("ShaderMaterial_mhngx")
 radiance_size = 0
 
 [sub_resource type="Environment" id="Environment_7twl3"]
 background_mode = 2
 background_color = Color(0.60568607, 0.7733099, 0.87160593, 1)
-sky = SubResource("Sky_8bx0y")
+sky = SubResource("Sky_0euq3")
 tonemap_mode = 2
 tonemap_white = 3.0
 adjustment_enabled = true
 
-[sub_resource type="Gradient" id="Gradient_61dwt"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.38599348)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+[sub_resource type="Gradient" id="Gradient_7twl3"]
+offsets = PackedFloat32Array(0.3559322, 0.43008474)
+colors = PackedColorArray(1, 1, 1, 0.7019608, 0, 0, 0, 0)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_r03hf"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_xeokn"]
 seed = 420
 frequency = 0.02
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0euq3"]
-noise = SubResource("FastNoiseLite_r03hf")
-color_ramp = SubResource("Gradient_61dwt")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wrmbb"]
+noise = SubResource("FastNoiseLite_xeokn")
+color_ramp = SubResource("Gradient_7twl3")
 in_3d_space = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5xwla"]
+render_priority = 0
+shader = ExtResource("10_0euq3")
+shader_parameter/albedo = Color(0.08690048, 0.00010364356, 0.16754586, 1)
+shader_parameter/texture_albedo = SubResource("NoiseTexture2D_wrmbb")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5xwla"]
+material = SubResource("ShaderMaterial_5xwla")
+size = Vector2(2048, 2048)
 
 [node name="MainMenu" type="Node" unique_id=1320204257]
 script = ExtResource("1_0bpx2")
@@ -187,20 +197,16 @@ autoplay = true
 environment = SubResource("Environment_7twl3")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Background" unique_id=769440522]
-transform = Transform3D(-0.7507071, 0.4707516, -0.46349937, 0.4225643, 0.88146526, 0.21085091, 0.50781703, -0.037571028, -0.86064523, 0, 0, 0)
+transform = Transform3D(-0.7507072, 0.47075167, -0.46349937, 0.42256436, 0.88146544, 0.21085091, 0.5078171, -0.03757102, -0.8606453, 0, 0, 0)
 light_color = Color(0.2736908, 0.13617295, 0.2598016, 1)
 light_energy = 1.5
 directional_shadow_mode = 0
 
-[node name="Clouds" type="Sprite3D" parent="Background" unique_id=1250727327]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 128, 0)
-modulate = Color(0.079020016, 0.061199997, 0.18, 1)
-pixel_size = 4.0
-alpha_cut = 1
-texture_filter = 0
-texture = SubResource("NoiseTexture2D_0euq3")
-script = ExtResource("9_mhngx")
-cloud_speed = 1.5
-
 [node name="Camera3D" type="Camera3D" parent="Background" unique_id=1418243514]
 transform = Transform3D(0.84007335, -0.34030017, -0.42246014, 0, 0.77876735, -0.62731284, 0.54247284, 0.5269888, 0.6542217, -8.98115, -21.770721, 21.3768)
+
+[node name="Clouds" type="MeshInstance3D" parent="Background" unique_id=1344252912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 128, 0)
+mesh = SubResource("PlaneMesh_5xwla")
+script = ExtResource("9_mhngx")
+_noise_tex = SubResource("NoiseTexture2D_wrmbb")

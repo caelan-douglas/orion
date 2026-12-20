@@ -7,7 +7,7 @@ const AIM_RANGE : float = 0.2
 var near_terrain : bool = false
 var last_velocity : Vector3 = Vector3.ZERO
 
-var aim_sensitivity : float = 0.0175
+var aim_sensitivity : float = 0.02
 var crosshair_pos : Vector2 = Vector2.ZERO
 
 @onready var _terrain_area : Area3D = $TerrainArea

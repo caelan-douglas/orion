@@ -1,0 +1,5 @@
+[gd_resource type="FastNoiseLite" format=3 uid="uid://df3thfjfcd6du"]
+
+[resource]
+seed = 420
+frequency = 0.02

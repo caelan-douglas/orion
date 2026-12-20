@@ -18,7 +18,7 @@ border_width_bottom = 1
 border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7twl3"]
-bg_color = Color(0.101960786, 0.039215688, 0.50980395, 1)
+bg_color = Color(0.6249867, 0.7009762, 0.9978449, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2

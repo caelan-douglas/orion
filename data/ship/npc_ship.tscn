@@ -11,7 +11,7 @@ render_priority = 0
 next_pass = SubResource("ShaderMaterial_ug48k")
 shader = ExtResource("4_ry4pb")
 shader_parameter/albedo = Color(0.09239709, 0.09239706, 0.09239706, 1)
-shader_parameter/emission = Color(0.46797866, 0.103069715, 0.017216226, 1)
+shader_parameter/emission = Color(0.8583039, 0.32729918, 0, 1)
 shader_parameter/metallic = 0.05
 shader_parameter/roughness = 1.0
 shader_parameter/alpha_clip = 1.0
@@ -27,7 +27,7 @@ script = ExtResource("2_mmp3t")
 [node name="MultiplayerSynchronizer" parent="." index="0" unique_id=612218074]
 delta_interval = 0.1
 
-[node name="ship" parent="Mesh" parent_id_path=PackedInt32Array(854124432) index="0" unique_id=1825531947]
+[node name="ship" parent="Mesh" parent_id_path=PackedInt32Array(854124432) index="0" unique_id=1971235016]
 surface_material_override/0 = SubResource("ShaderMaterial_voj76")
 
 [editable path="Mesh"]

@@ -169,6 +169,7 @@
 		"PhysicsMaterial",
 		"PlaceholderMaterial",
 		"PlaceholderMesh",
+		"PlaceholderTexture2D",
 		"PointMesh",
 		"PolygonPathFinder",
 		"PortableCompressedTexture2D",

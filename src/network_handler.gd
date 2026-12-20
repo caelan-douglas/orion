@@ -30,18 +30,18 @@ func host_server() -> int:
 	# host always loads the world
 	get_tree().change_scene_to_file("res://data/scene/world.tscn")
 	
-	print("[NetworkManager] Hosting")
+	print("[NetworkHandler] Hosting")
 	return OK
 
 func join_server() -> void:
 	# on localhost use ws not wss
 	# on wss, don't need port (assume it will be setup by server host)
 	var join_address : String = "wss://%s" % [host] if host != "localhost" else "ws://%s:%s" % [host, str(port)]
-	print("[NetworkManager] Joining '%s'" % [join_address])
+	print("[NetworkHandler] Joining '%s'" % [join_address])
 	
 	var result := ws_peer.create_client(join_address)
 	if result != OK:
-		print("[NetworkManager] Failed to create client: ", error_string(result))
+		print("[NetworkHandler] Failed to create client: ", error_string(result))
 		return
 	
 	# only send packets to server
@@ -65,7 +65,7 @@ func _setup_client_auth_callback() -> void:
 		get_tree().change_scene_to_file("res://data/scene/world.tscn")
 
 func _on_client_authentication_failed(id : int) -> void:
-	print("[NetworkManager] Join handshake failed")
+	print("[NetworkHandler] Join handshake failed")
 	get_tree().change_scene_to_file("res://data/scene/main_menu.tscn")
 
 # setup auth callback that runs before peer_connected to verify
@@ -83,8 +83,8 @@ func _setup_server_auth_callback() -> void:
 			ws_peer.disconnect_peer(peer_id)
 			return
 		
-		print("[NetworkManager] Joining peer payload: ", payload_json)
-		print("[NetworkManager] IP of joining peer: ", ws_peer.get_peer_address(peer_id))
+		print("[NetworkHandler] Joining peer payload: ", payload_json)
+		print("[NetworkHandler] IP of joining peer: ", ws_peer.get_peer_address(peer_id))
 		
 		# name check
 		var display_name := str(payload_json.get("display_name", ""))
@@ -111,11 +111,11 @@ func _setup_server_auth_callback() -> void:
 		sm.complete_auth(peer_id)
 
 func _on_peer_authenticating(id : int) -> void:
-	print("[NetworkManager] Peer handshake")
+	print("[NetworkHandler] Peer handshake")
 	var sm := multiplayer as SceneMultiplayer
 	sm.send_auth(id, "0".to_ascii_buffer())
 
 func _on_peer_disconnected(id : int) -> void:
 	if Context.player_data.has(str(id)):
-		print("[NetworkManager] Peer left: ", Context.player_data[str(id)])
+		print("[NetworkHandler] Peer left: ", Context.player_data[str(id)])
 		Context.player_data.erase(str(id))
