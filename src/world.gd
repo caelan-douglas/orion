@@ -9,6 +9,10 @@ func _ready() -> void:
 		_on_host()
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		get_window().focus_exited.connect(_on_window_focus_exited)
+
+func _on_window_focus_exited() -> void:
+	Context.paused = true
 
 func _on_host() -> void:
 	multiplayer.peer_connected.connect(_on_peer_connected)

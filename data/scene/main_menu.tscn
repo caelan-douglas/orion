@@ -116,12 +116,6 @@ layout_mode = 2
 text = "Settings"
 alignment = 0
 
-[node name="Button4" type="Button" parent="List" unique_id=1014773525]
-self_modulate = Color(0.93231124, 0.45787102, 0.42723805, 1)
-layout_mode = 2
-text = "Exit"
-alignment = 0
-
 [node name="List2" type="VBoxContainer" parent="." unique_id=250998307]
 anchors_preset = 4
 anchor_top = 0.5

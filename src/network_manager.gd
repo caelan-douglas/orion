@@ -50,6 +50,9 @@ func join_server() -> void:
 	
 	_setup_client_auth_callback()
 
+func leave_server() -> void:
+	ws_peer.close()
+
 # setup auth callback that runs when peer joins
 func _setup_client_auth_callback() -> void:
 	var sm := multiplayer as SceneMultiplayer
@@ -114,4 +117,5 @@ func _on_peer_authenticating(id : int) -> void:
 
 func _on_peer_disconnected(id : int) -> void:
 	if Context.player_data.has(str(id)):
+		print("[NetworkManager] Peer left: ", Context.player_data[str(id)])
 		Context.player_data.erase(str(id))

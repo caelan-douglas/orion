@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://u6c4sdvul4l8" path="res://data/scene/camera.tscn" id="2_dogj6"]
 [ext_resource type="Environment" uid="uid://b6xx46ymma77w" path="res://data/default_environment.tres" id="2_x8gyc"]
 [ext_resource type="Script" uid="uid://xtsjixuv1dgg" path="res://src/clouds.gd" id="3_24wfo"]
+[ext_resource type="PackedScene" uid="uid://nrogp80imjoe" path="res://data/scene/ui/pause_hud.tscn" id="3_dogj6"]
 [ext_resource type="PackedScene" uid="uid://bbgjr8qcsv6ay" path="res://data/scene/ui/hud.tscn" id="8_dogj6"]
 [ext_resource type="Script" uid="uid://bu0f7r2x1kssm" path="res://src/spawnpoint.gd" id="8_k5vj1"]
 [ext_resource type="Shader" uid="uid://c35rsia21ekcl" path="res://data/shaders/base.gdshader" id="9_ply8b"]
@@ -71,6 +72,11 @@ shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
 [node name="World" type="Node" unique_id=1474424047]
 script = ExtResource("1_dogj6")
+
+[node name="HUD" parent="." unique_id=2084864968 instance=ExtResource("8_dogj6")]
+
+[node name="PauseHUD" parent="." unique_id=774631637 instance=ExtResource("3_dogj6")]
+visible = false
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=2031636542]
 _spawnable_scenes = PackedStringArray("uid://5sqsvvg0m0ux", "uid://b7rsmft8v6dcy", "uid://eljip0eqjn6u")
@@ -151,8 +157,6 @@ texture_filter = 0
 texture = SubResource("NoiseTexture2D_r03hf")
 script = ExtResource("3_24wfo")
 cloud_speed = 1.5
-
-[node name="HUD" parent="." unique_id=2084864968 instance=ExtResource("8_dogj6")]
 
 [node name="stuff" type="Node" parent="." unique_id=789996341]
 

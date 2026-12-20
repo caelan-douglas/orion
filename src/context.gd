@@ -5,10 +5,21 @@ var is_using_controller : bool
 var display_name : String = "Pilot %s" % [randi_range(0, 1024)]
 # TODO: only on server right now
 var player_data : Dictionary = {}
+var paused : bool:
+	get:
+		if pause_hud == null: return false
+		
+		return pause_hud.visible
+	set(val):
+		if pause_hud == null: return
+		
+		pause_hud.visible = val
 
 var player : PlayerShip
 var wave_handler : WaveHandler
+
 var hud : HUD
+var pause_hud : PauseHUD
 
 ## Call to server to get data for a given peer id
 @rpc("any_peer", "call_remote", "reliable")
