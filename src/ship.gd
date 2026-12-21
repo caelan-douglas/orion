@@ -39,8 +39,8 @@ var shield : int = 100:
 			damage_particles.emitting = shield < 30
 var shield_max : int = 100
 
-@export var worth_hit : int = 200
-@export var worth_kill : int = 500
+@export var worth_hit : int = 120
+@export var worth_kill : int = 300
 
 # server-auth synchronizer for shield
 @onready var server_synchronizer : MultiplayerSynchronizer = MultiplayerSynchronizer.new()
@@ -83,7 +83,7 @@ func on_hit(by_whom : int = 0) -> void:
 				var wave_damage : int = 0
 				if Context.player_data[str(by_whom)].has("wave_damage"):
 					wave_damage = Context.player_data[str(by_whom)]["wave_damage"]
-				Context.player_data[str(by_whom)]["wave_damage"] = wave_damage + (worth_hit if shield > 0 else worth_kill) + ((shield as float / shield_max as float) * 200)
+				Context.player_data[str(by_whom)]["wave_damage"] = wave_damage + (worth_hit if shield > 0 else worth_kill)
 				print(Context.player_data)
 				Context.update_peer_data()
 

@@ -107,7 +107,7 @@ func _setup_server_auth_callback() -> void:
 			ws_peer.disconnect_peer(peer_id)
 			return
 		
-		Context.player_data[str(peer_id)] = {"display_name": display_name}
+		Context.player_data[str(peer_id)] = {"display_name": display_name, "wave_damage": 0.0}
 		sm.complete_auth(peer_id)
 
 func _on_peer_authenticating(id : int) -> void:

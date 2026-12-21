@@ -34,9 +34,11 @@ func spawn_ship(id : int) -> void:
 	ship_i.name = str(id)
 	ship_i.display_name = Context.player_data[str(id)]["display_name"]
 	add_child(ship_i)
+	Context.update_peer_data()
 
 func delete_ship(id : int) -> void:
 	if !multiplayer.is_server():
 		return
 	
 	get_node(str(id)).queue_free()
+	Context.update_peer_data()
