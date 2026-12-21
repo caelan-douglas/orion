@@ -7,6 +7,7 @@ func _exit_tree() -> void:
 	save_file()
 
 func save_file() -> void:
+	print("[Data] Saving")
 	var file := FileAccess.open("user://prefs.json", FileAccess.WRITE)
 	var json_string := JSON.stringify({"display_name": str(Context.display_name)})
 	file.store_line(json_string)

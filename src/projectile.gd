@@ -22,7 +22,7 @@ func _physics_process(delta: float) -> void:
 		if is_multiplayer_authority():
 			if hit != null:
 				if hit is Ship:
-					hit.on_hit.rpc()
+					hit.on_hit.rpc(from.get_multiplayer_authority())
 				queue_free()
 	
 	global_position += trajectory

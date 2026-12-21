@@ -1,9 +1,18 @@
 [gd_scene format=3 uid="uid://u6c4sdvul4l8"]
 
 [ext_resource type="Script" uid="uid://ciekkn58ifr1j" path="res://src/camera.gd" id="1_tdoif"]
+[ext_resource type="Material" uid="uid://kvi0speoct0c" path="res://data/shaders/postprocess.tres" id="2_vhde4"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_vhde4"]
+material = ExtResource("2_vhde4")
+flip_faces = true
+size = Vector2(2, 2)
 
 [node name="Camera" type="Camera3D" unique_id=1336777514]
-transform = Transform3D(-0.9195212, -0.09478127, -0.381441, 0, 0.97048813, -0.24114895, 0.39304036, -0.22174159, -0.8923844, 0, 0, 0)
 near = 0.1
-far = 2048.0
+far = 1536.0
 script = ExtResource("1_tdoif")
+
+[node name="Postprocess" type="MeshInstance3D" parent="." unique_id=93113819]
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_vhde4")

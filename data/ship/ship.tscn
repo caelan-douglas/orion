@@ -76,7 +76,7 @@ radial_segments = 6
 rings = 2
 
 [sub_resource type="Curve" id="Curve_x5bni"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.0974395, 0.686271), 0.0, 0.0, 0, 0, Vector2(0.684922, 0.531343), -0.953, -0.953, 0, 0, Vector2(1, 0), -1.16467, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.10502283, 0.5226131), 0.0, 0.0, 0, 0, Vector2(0.716895, 0.37688446), -0.953, -0.953, 0, 0, Vector2(1, 0), -1.16467, 0.0, 0, 0]
 point_count = 4
 
 [sub_resource type="CurveTexture" id="CurveTexture_gav7g"]
@@ -120,7 +120,7 @@ turbulence_initial_displacement_max = 0.900002
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sqkw1"]
 render_priority = 0
 shader = ExtResource("9_mq1kl")
-shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/albedo = Color(0.3403393, 0.34033933, 0.3403393, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_4pv1x"]
 material = SubResource("ShaderMaterial_sqkw1")
@@ -154,7 +154,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.185, 0, -3.237)
 
 [node name="Mesh" parent="." unique_id=854124432 instance=ExtResource("2_rer0w")]
 
-[node name="ship" parent="Mesh" index="0" unique_id=1971235016]
+[node name="ship" parent="Mesh" index="0" unique_id=1796057371]
 surface_material_override/0 = ExtResource("3_netdg")
 surface_material_override/1 = ExtResource("4_netdg")
 
@@ -183,12 +183,13 @@ shape = SubResource("CapsuleShape3D_c8ejp")
 [node name="Crosshair" type="Sprite3D" parent="." unique_id=129439383]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -35)
 visible = false
-modulate = Color(0, 0, 0, 0.41960785)
+modulate = Color(1, 1, 1, 0.41960785)
 pixel_size = 0.005
 billboard = 1
 no_depth_test = true
 fixed_size = true
 texture_filter = 0
+render_priority = 32
 texture = ExtResource("8_svlva")
 
 [node name="DamageParticles" type="GPUParticles3D" parent="." unique_id=246208727]
@@ -217,17 +218,6 @@ draw_pass_1 = SubResource("SphereMesh_4pv1x")
 top_level = true
 target_position = Vector3(0, -14, 0)
 collision_mask = 4
-
-[node name="Name" type="Label3D" parent="." unique_id=957251300]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, 0)
-visible = false
-pixel_size = 0.004
-billboard = 1
-fixed_size = true
-texture_filter = 0
-modulate = Color(0.4862745, 0.8156863, 0.44705883, 0.5019608)
-text = "id"
-outline_size = 8
 
 [node name="TerrainArea" type="Area3D" parent="." unique_id=1127711129]
 

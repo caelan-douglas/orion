@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://kvi0speoct0c"]
+
+[ext_resource type="Shader" uid="uid://d4d0rmeno28t7" path="res://data/shaders/postprocess.gdshader" id="1_ywdmy"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ywdmy")
+shader_parameter/bands = 64

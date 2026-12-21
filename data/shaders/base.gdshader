@@ -30,7 +30,7 @@ void fragment() {
 		if ((alpha_dither && opacity == 0.0f))
 			discard;
 		}
-		ALBEDO = albedo.rgb * albedo_tex.rgb;
+		ALBEDO = albedo.rgb * albedo_tex.rgb * COLOR.rgb;
 		METALLIC = metallic;
 		ROUGHNESS = roughness;
 		SPECULAR = 0.0;

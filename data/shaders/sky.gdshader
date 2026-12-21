@@ -9,7 +9,7 @@ void sky() {
 	float sun = smoothstep(0.999, 0.999, sun_dot);
 	
 	vec3 HORIZON_DIRECTION = vec3(LIGHT0_DIRECTION.x, LIGHT0_DIRECTION.y - 2.0, LIGHT0_DIRECTION.z);
-	float horizon_dot = dot(EYEDIR, HORIZON_DIRECTION);
+	float horizon_dot = dot(EYEDIR, HORIZON_DIRECTION) * 0.25;
 	float horizon = smoothstep(-0.9, 0.9, horizon_dot);
 	
 	COLOR = albedo.rgb;

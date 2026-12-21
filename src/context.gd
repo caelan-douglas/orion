@@ -2,7 +2,10 @@ extends Node
 signal player_data_updated
 
 var is_using_controller : bool
-var display_name : String = "Pilot %s" % [randi_range(0, 1024)]
+var display_name : String = "Pilot %s" % [randi_range(0, 1024)]:
+	set(val):
+		display_name = val
+		Data.save_file()
 # TODO: only on server right now
 var player_data : Dictionary = {}
 var paused : bool:
@@ -27,7 +30,12 @@ func update_peer_data() -> void:
 	if !multiplayer.is_server():
 		return
 	print("[Context] Server: Peer %s asked for player data" % [multiplayer.get_remote_sender_id()])
-	recieve_peer_data.rpc_id(multiplayer.get_remote_sender_id(), JSON.stringify(player_data))
+	# called by server, broadcast to all
+	if multiplayer.get_remote_sender_id() == 1:
+		recieve_peer_data.rpc(JSON.stringify(player_data))
+	# called by a peer
+	else:
+		recieve_peer_data.rpc_id(multiplayer.get_remote_sender_id(), JSON.stringify(player_data))
 
 @rpc("authority", "call_remote", "reliable")
 func recieve_peer_data(data : String) -> void:

@@ -1,5 +1,17 @@
 extends Label
 
+enum InfoType {
+	ENEMIES_LEFT,
+	WAVE_DAMAGE,
+}
+
+@export var show_what : InfoType
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	text = "LEFT %s" % [Context.wave_handler.ships_left]
+	if show_what == InfoType.ENEMIES_LEFT:
+		text = "LEFT %s" % [Context.wave_handler.ships_left]
+	if show_what == InfoType.WAVE_DAMAGE:
+		if Context.player_data.has(str(multiplayer.get_unique_id())):
+			if Context.player_data[str(multiplayer.get_unique_id())].has("wave_damage"):
+				text = "DMG $%s" % [int(Context.player_data[str(multiplayer.get_unique_id())]["wave_damage"] as float)]

@@ -6,11 +6,12 @@ enum FlyingStyle {
 }
 
 var target : Node3D
-var reaction_time : float = 0.4
-var near_reaction_time : float = 0.8
+var reaction_time : float = 0.6
+var near_reaction_time : float = 0.9
 var null_target_retarget_time : float = 0.5
 var retarget_time : float = 20
 var flying_style : FlyingStyle = FlyingStyle.TARGET
+
 @onready var fire_area : Area3D = $FireArea
 @onready var collision_area : Area3D = $CollisionArea
 
@@ -35,7 +36,7 @@ func update_shield() -> void:
 
 func go_to_spawn() -> void:
 	var spawnpoint : Node3D = get_tree().get_nodes_in_group(&"spawnpoint_npc").pick_random()
-	global_position = spawnpoint.global_position
+	global_position = spawnpoint.global_position + Vector3(randf_range(-6, 6), randf_range(-6, 6), randf_range(-6, 6))
 	global_rotation = spawnpoint.global_rotation
 
 func _find_target() -> void:

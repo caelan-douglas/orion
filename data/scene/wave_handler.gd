@@ -7,8 +7,8 @@ const SHIP := preload("res://data/ship/npc_ship.tscn")
 var wave : int = 0
 var ships_left : int = 0
 
-var base_ships : int = 2
-var additional_ships_per_wave : int = 2
+var base_ships : int = 8
+var additional_ships_per_wave : int = 4
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

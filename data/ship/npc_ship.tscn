@@ -27,7 +27,10 @@ script = ExtResource("2_mmp3t")
 [node name="MultiplayerSynchronizer" parent="." index="0" unique_id=612218074]
 delta_interval = 0.1
 
-[node name="ship" parent="Mesh" parent_id_path=PackedInt32Array(854124432) index="0" unique_id=1971235016]
+[node name="ship" parent="Mesh" parent_id_path=PackedInt32Array(854124432) index="0" unique_id=1796057371]
 surface_material_override/0 = SubResource("ShaderMaterial_voj76")
+
+[node name="CollisionArea" parent="." index="7" unique_id=1865961005]
+collision_layer = 4
 
 [editable path="Mesh"]

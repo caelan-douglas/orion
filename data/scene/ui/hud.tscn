@@ -154,27 +154,37 @@ grow_vertical = 0
 theme_override_styles/panel = ExtResource("6_hflw7")
 
 [node name="Hbox" type="HBoxContainer" parent="Bottom" unique_id=1720191033]
-custom_minimum_size = Vector2(180, 0)
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 alignment = 1
 
-[node name="WaveLabel" type="Label" parent="Bottom/Hbox" unique_id=313869614]
+[node name="EnemiesLabel" type="Label" parent="Bottom/Hbox" unique_id=313869614]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("3_aslbe")
 text = "LEFT 5"
+horizontal_alignment = 1
 script = ExtResource("7_ysrhe")
+
+[node name="DamageLabel" type="Label" parent="Bottom/Hbox" unique_id=1943507781]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_aslbe")
+text = "DMG $0"
+horizontal_alignment = 1
+script = ExtResource("7_ysrhe")
+show_what = 1
 
 [node name="TerrainLabel" type="RichTextLabel" parent="Bottom/Hbox" unique_id=1649953971]
 visible = false
-custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/normal_font = ExtResource("3_aslbe")
 bbcode_enabled = true
 text = "[color=red][pulse freq=6 ease=-10]TERRAIN"
 fit_content = true
-horizontal_alignment = 2
+scroll_active = false
+horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("7_hflw7")
 

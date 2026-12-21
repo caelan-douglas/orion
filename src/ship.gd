@@ -36,8 +36,11 @@ var shield : int = 100:
 				hit_audio.play()
 		shield = val
 		if damage_particles:
-			damage_particles.emitting = shield < 35
+			damage_particles.emitting = shield < 30
 var shield_max : int = 100
+
+@export var worth_hit : int = 200
+@export var worth_kill : int = 500
 
 # server-auth synchronizer for shield
 @onready var server_synchronizer : MultiplayerSynchronizer = MultiplayerSynchronizer.new()
@@ -68,11 +71,21 @@ func _ready() -> void:
 
 # Only run by server
 @rpc("any_peer", "call_local", "reliable")
-func on_hit() -> void:
+func on_hit(by_whom : int = 0) -> void:
 	if multiplayer.get_remote_sender_id() != 1: return
 	
 	if multiplayer.is_server():
+		if shield < 1: return
+		
 		shield = shield - 10
+		if self is NPCShip:
+			if Context.player_data.has(str(by_whom)):
+				var wave_damage : int = 0
+				if Context.player_data[str(by_whom)].has("wave_damage"):
+					wave_damage = Context.player_data[str(by_whom)]["wave_damage"]
+				Context.player_data[str(by_whom)]["wave_damage"] = wave_damage + (worth_hit if shield > 0 else worth_kill) + ((shield as float / shield_max as float) * 200)
+				print(Context.player_data)
+				Context.update_peer_data()
 
 func update_shield() -> void:
 	if !multiplayer.is_server(): return

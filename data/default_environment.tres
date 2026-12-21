@@ -1,6 +1,6 @@
 [gd_resource type="Environment" format=3 uid="uid://b6xx46ymma77w"]
 
-[ext_resource type="Shader" uid="uid://cjp4bpr2u7pwr" path="res://data/shader/sky.gdshader" id="1_7twl3"]
+[ext_resource type="Shader" uid="uid://cjp4bpr2u7pwr" path="res://data/shaders/sky.gdshader" id="1_7twl3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nvvnh"]
 shader = ExtResource("1_7twl3")

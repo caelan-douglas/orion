@@ -8,6 +8,20 @@ var follow : bool = true
 var fov_min : float = 75
 var fox_max : float = 135
 
+
+func _ready() -> void:
+	# TODO: debug npc ship cam, remove later
+	if multiplayer.is_server():
+		await get_tree().create_timer(1).timeout
+		_debug_watch_npc_ship()
+
+func _debug_watch_npc_ship() -> void:
+	var npc_ships := get_tree().get_nodes_in_group(&"npc_ships")
+	if npc_ships.size() > 0:
+		target = npc_ships[randi_range(0, npc_ships.size() - 1)]
+	await get_tree().create_timer(15).timeout
+	_debug_watch_npc_ship()
+
 func set_target(new_target : RigidBody3D) -> void:
 	target = new_target
 
