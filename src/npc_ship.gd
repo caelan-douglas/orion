@@ -113,7 +113,7 @@ func _physics_process(delta: float) -> void:
 		_idle_time += delta
 	else:
 		_idle_time = 0
-	if _idle_time > 4 && target != null:
+	if (_idle_time > 4 && target != null) || global_position.y < -256:
 		shield = 0
 		queue_free()
 

@@ -3,6 +3,8 @@ render_mode blend_mix,depth_draw_opaque,cull_back,diffuse_lambert,specular_schli
 uniform vec4 albedo : source_color = vec4(1, 1, 1, 1);
 uniform vec4 emission : source_color = vec4(0, 0, 0, 1);
 uniform sampler2D texture_albedo : source_color, filter_nearest;
+uniform sampler2D texture_albedo_2 : source_color, filter_nearest, hint_default_white;
+uniform bool blend_albedo_by_normal = false;
 uniform sampler2D texture_emission : hint_default_white, filter_nearest;
 uniform float metallic;
 uniform float roughness : hint_range(0,1) = 1;
@@ -30,7 +32,13 @@ void fragment() {
 		if ((alpha_dither && opacity == 0.0f))
 			discard;
 		}
-		ALBEDO = albedo.rgb * albedo_tex.rgb * COLOR.rgb;
+		if (blend_albedo_by_normal) {
+			vec4 albedo_tex_2 = texture(texture_albedo_2, base_uv);
+			vec4 albedo_tex_mixed = mix(albedo_tex_2, albedo_tex, clamp((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).g, 0.0, 1.0));
+			ALBEDO = albedo.rgb * albedo_tex_mixed.rgb * COLOR.rgb;
+		} else {
+			ALBEDO = albedo.rgb * albedo_tex.rgb * COLOR.rgb;
+		}
 		METALLIC = metallic;
 		ROUGHNESS = roughness;
 		SPECULAR = 0.0;

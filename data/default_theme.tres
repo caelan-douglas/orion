@@ -2,11 +2,11 @@
 
 [ext_resource type="StyleBox" uid="uid://ir43cpyhnpm3" path="res://data/theme/button_stylebox_hover.tres" id="1_8doc8"]
 [ext_resource type="StyleBox" uid="uid://30emkc7siwi" path="res://data/theme/button_stylebox.tres" id="1_uiit7"]
-[ext_resource type="FontFile" uid="uid://du2qjd0c4hwjl" path="res://data/font/cdpixelbig.ttf" id="1_x3fhk"]
 [ext_resource type="StyleBox" uid="uid://brhdn1opi6wsp" path="res://data/theme/button_stylebox_pressed.tres" id="3_yoa6b"]
 [ext_resource type="StyleBox" uid="uid://cjwl5hhes4m7j" path="res://data/theme/lineedit.tres" id="4_e74n4"]
 [ext_resource type="StyleBox" uid="uid://bgpekpnxu67ri" path="res://data/theme/lineedit_focused.tres" id="4_vjq4v"]
 [ext_resource type="StyleBox" uid="uid://bjc2e2iy6wi2y" path="res://data/theme/panel.tres" id="5_vjq4v"]
+[ext_resource type="FontFile" uid="uid://dwc14rpwim6yo" path="res://data/font/cdpixelserif.ttf" id="7_8doc8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qfra2"]
 bg_color = Color(1, 1, 1, 1)
@@ -26,7 +26,7 @@ border_width_bottom = 2
 border_color = Color(0, 0, 0, 0)
 
 [resource]
-default_font = ExtResource("1_x3fhk")
+default_font = ExtResource("7_8doc8")
 Button/colors/font_color = Color(1, 1, 1, 1)
 Button/colors/font_disabled_color = Color(0.58431375, 0.5529412, 0.77254903, 1)
 Button/styles/focus = ExtResource("1_8doc8")

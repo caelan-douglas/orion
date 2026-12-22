@@ -201,3 +201,13 @@ script = ExtResource("7_hflw7")
 stream = ExtResource("8_okbr2")
 volume_db = -6.0
 pitch_scale = 1.3
+
+[node name="ServerLog" type="VBoxContainer" parent="." unique_id=980637520]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -48.0
+offset_top = 24.0
+offset_right = -8.0
+offset_bottom = 64.0
+grow_horizontal = 0

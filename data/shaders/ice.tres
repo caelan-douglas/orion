@@ -1,19 +1,56 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://ddavvo2i7kjfn"]
 
 [ext_resource type="Shader" uid="uid://c35rsia21ekcl" path="res://data/shaders/base.gdshader" id="1_ytl5n"]
-[ext_resource type="Texture2D" uid="uid://cw7qaispx88dm" path="res://data/textures/checker.png" id="2_mreqw"]
+
+[sub_resource type="Gradient" id="Gradient_dw2ys"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.13930348, 0.66169155, 0.8706468)
+colors = PackedColorArray(0.8657314, 0.9016433, 0.9469237, 1, 1, 1, 1, 1, 0.6995499, 0.8088594, 0.9709814, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_mreqw"]
+seed = 4
+frequency = 0.1688
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kcslt"]
+width = 64
+height = 128
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_mreqw")
+color_ramp = SubResource("Gradient_dw2ys")
+seamless = true
+seamless_blend_skirt = 0.693
+
+[sub_resource type="Gradient" id="Gradient_kcslt"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.104477614, 0.7363184)
+colors = PackedColorArray(0.2941634, 0.40238732, 0.69887483, 1, 0.3450474, 0.4820757, 0.72828424, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ytl5n"]
+seed = 7
+fractal_octaves = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ytl5n"]
+width = 32
+height = 32
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_ytl5n")
+color_ramp = SubResource("Gradient_kcslt")
+seamless = true
+seamless_blend_skirt = 0.693
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_ytl5n")
 shader_parameter/albedo = Color(1, 1, 1, 1)
 shader_parameter/emission = Color(0, 0, 0, 1)
-shader_parameter/texture_albedo = ExtResource("2_mreqw")
+shader_parameter/texture_albedo = SubResource("NoiseTexture2D_kcslt")
+shader_parameter/texture_albedo_2 = SubResource("NoiseTexture2D_ytl5n")
+shader_parameter/blend_albedo_by_normal = true
 shader_parameter/metallic = 0.0
 shader_parameter/roughness = 1.0
 shader_parameter/alpha_clip = 1.0
 shader_parameter/alpha_dither = false
-shader_parameter/uv1_scale = Vector3(192, 192, 192)
+shader_parameter/uv1_scale = Vector3(64, 64, 64)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(0, 0, 0)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)

@@ -2,7 +2,7 @@
 
 [resource]
 content_margin_left = 9.0
-content_margin_top = 6.0
+content_margin_top = 3.0
 content_margin_right = 9.0
 content_margin_bottom = 6.0
 bg_color = Color(0.32941177, 0.28627452, 0.63529414, 1)

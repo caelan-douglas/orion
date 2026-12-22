@@ -1,18 +1,14 @@
 [gd_scene format=3 uid="uid://c7drfhsitbvww"]
 
-[ext_resource type="FontFile" uid="uid://dwc14rpwim6yo" path="res://data/font/cdpixelserif.ttf" id="1_0yeox"]
-
 [node name="PlayerInfoEntry" type="HBoxContainer" unique_id=1841755232]
 theme_override_constants/separation = 32
 
 [node name="Name" type="Label" parent="." unique_id=1564471059]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_0yeox")
 text = "Player name maybe long who knows"
 
 [node name="WaveDamage" type="Label" parent="." unique_id=1068219481]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("1_0yeox")
 text = "DMG $1000"
 horizontal_alignment = 2

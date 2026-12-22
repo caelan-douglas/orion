@@ -8,8 +8,8 @@
 render_priority = 0
 next_pass = SubResource("ShaderMaterial_ug48k")
 shader = ExtResource("1_7l6v1")
-shader_parameter/albedo = Color(0.09239709, 0.09239706, 0.09239706, 1)
-shader_parameter/emission = Color(0.13105065, 0.2555822, 0.21364522, 1)
+shader_parameter/albedo = Color(0.21458027, 0.6586642, 0.46728146, 1)
+shader_parameter/emission = Color(0, 0, 0, 1)
 shader_parameter/metallic = 0.05
 shader_parameter/roughness = 1.0
 shader_parameter/alpha_clip = 1.0
