@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://5sqsvvg0m0ux"]
 
-[ext_resource type="Script" uid="uid://dricw25o2g6v5" path="res://src/player_ship.gd" id="1_367hw"]
+[ext_resource type="Script" uid="uid://b2tnulvunsv52" path="res://src/ship.gd" id="1_g80h1"]
 [ext_resource type="PackedScene" uid="uid://c23r5f4rhfr42" path="res://data/weapon/cannon/cannon.tscn" id="2_c8ejp"]
 [ext_resource type="PackedScene" uid="uid://rxbaukk537rk" path="res://data/ship/model/ship2.blend" id="2_rer0w"]
 [ext_resource type="Material" uid="uid://daine5r53lbtv" path="res://data/textures/ship_default.tres" id="3_netdg"]
@@ -137,7 +137,7 @@ mass = 995.0
 contact_monitor = true
 max_contacts_reported = 1
 angular_damp = 5.0
-script = ExtResource("1_367hw")
+script = ExtResource("1_g80h1")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=612218074]
 replication_config = SubResource("SceneReplicationConfig_g80h1")

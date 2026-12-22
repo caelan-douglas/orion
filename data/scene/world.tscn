@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://u6c4sdvul4l8" path="res://data/scene/camera.tscn" id="2_dogj6"]
 [ext_resource type="Script" uid="uid://xtsjixuv1dgg" path="res://src/clouds.gd" id="3_24wfo"]
 [ext_resource type="PackedScene" uid="uid://nrogp80imjoe" path="res://data/scene/ui/pause_hud.tscn" id="3_dogj6"]
+[ext_resource type="Script" uid="uid://b8qo8nh8d70xw" path="res://src/ally_handler.gd" id="5_24wfo"]
 [ext_resource type="PackedScene" uid="uid://b2mr4vvqmahic" path="res://data/models/noel/noel_terrain.glb" id="6_x8gyc"]
 [ext_resource type="FastNoiseLite" uid="uid://df3thfjfcd6du" path="res://data/noise/cloud_noise.tres" id="7_x8gyc"]
 [ext_resource type="PackedScene" uid="uid://bbgjr8qcsv6ay" path="res://data/scene/ui/hud.tscn" id="8_dogj6"]
@@ -60,11 +61,14 @@ script = ExtResource("1_dogj6")
 visible = false
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=2031636542]
-_spawnable_scenes = PackedStringArray("uid://5sqsvvg0m0ux", "uid://b7rsmft8v6dcy", "uid://eljip0eqjn6u")
+_spawnable_scenes = PackedStringArray("uid://0m6pvw1u8dta", "uid://b7rsmft8v6dcy", "uid://eljip0eqjn6u")
 spawn_path = NodePath("..")
 
 [node name="WaveHandler" type="Node" parent="." unique_id=1267368445]
 script = ExtResource("2_24wfo")
+
+[node name="AllyHandler" type="Node" parent="." unique_id=41938838]
+script = ExtResource("5_24wfo")
 
 [node name="ReflectionProbe" type="ReflectionProbe" parent="." unique_id=317568719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 255, 0)
@@ -97,6 +101,14 @@ _noise_tex = SubResource("NoiseTexture2D_l016q")
 
 [node name="Spawnpoint" type="Marker3D" parent="." unique_id=1335194921]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 209.36519, 42.57286)
+script = ExtResource("8_k5vj1")
+
+[node name="Spawnpoint2" type="Marker3D" parent="." unique_id=1347302609]
+transform = Transform3D(-0.8114847, 0, -0.5843736, 0, 1, 0, 0.5843736, 0, -0.8114847, -126.6792, 9.7179165, -332.32437)
+script = ExtResource("8_k5vj1")
+
+[node name="Spawnpoint3" type="Marker3D" parent="." unique_id=1990492682]
+transform = Transform3D(-0.9373877, -0.13190407, 0.3223438, 0, 0.9255106, 0.37872168, -0.34828755, 0.35500908, -0.86756223, 151.96657, 245.62206, -365.92673)
 script = ExtResource("8_k5vj1")
 
 [node name="NPCSpawnpoint" type="Marker3D" parent="." unique_id=1972683471]

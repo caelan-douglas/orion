@@ -25,13 +25,21 @@ border_color = Color(0, 0, 0, 0)
 script = ExtResource("1_w6co1")
 
 [node name="DebugDisplay" type="Label" parent="." unique_id=1213192335]
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 133.0
-offset_bottom = 27.0
+modulate = Color(1, 1, 1, 0.63529414)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -15.0
+offset_right = 131.0
+grow_vertical = 0
 theme = ExtResource("1_fgsk2")
+theme_override_constants/line_spacing = -4
 theme_override_fonts/font = ExtResource("3_aslbe")
-text = "This is some text."
+text = "This is some text.
+New line
+Newline 2"
+vertical_alignment = 2
 script = ExtResource("2_tc8fk")
 
 [node name="ServerText" type="RichTextLabel" parent="." unique_id=384149250]

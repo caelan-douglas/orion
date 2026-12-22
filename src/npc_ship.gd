@@ -1,10 +1,16 @@
 extends Ship
 class_name NPCShip
 
+enum NPCType {
+	ENEMY,
+	ALLY
+}
+
 enum FlyingStyle {
 	TARGET
 }
 
+var type : NPCType = NPCType.ENEMY
 var target : Node3D
 var reaction_time : float = 0.6
 var near_reaction_time : float = 0.9
@@ -16,16 +22,24 @@ var flying_style : FlyingStyle = FlyingStyle.TARGET
 @onready var collision_area : Area3D = $CollisionArea
 
 func _init() -> void:
-	shield = 30
-	shield_max = 30
+	if type == NPCType.ENEMY:
+		shield = 30
+		shield_max = 30
 
 func _ready() -> void:
 	super()
+	
+	server_synchronizer.replication_config.add_property(^"material_index".get_as_property_path())
+	server_synchronizer.replication_config.property_set_replication_mode(^"material_index".get_as_property_path(), SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
+	material_index = 0 if type == NPCType.ENEMY else 1
+	
 	add_to_group(&"npc_ships")
+	add_to_group(&"enemy_ships" if type == NPCType.ENEMY else &"ally_ships")
 	go_to_spawn()
 	_find_target()
-	for weapon in weapons:
-		weapon.base_cooldown = 16
+	if type == NPCType.ENEMY:
+		for weapon in weapons:
+			weapon.base_cooldown = 16
 	
 	# reduced shield sync rate for npc ships
 	server_synchronizer.delta_interval = 0.33
@@ -35,43 +49,59 @@ func update_shield() -> void:
 	return
 
 func go_to_spawn() -> void:
-	var spawnpoint : Node3D = get_tree().get_nodes_in_group(&"spawnpoint_npc").pick_random()
+	var spawnpoint : Node3D = get_tree().get_nodes_in_group(&"spawnpoint_npc" if type == NPCType.ENEMY else &"spawnpoint_player").pick_random()
 	global_position = spawnpoint.global_position + Vector3(randf_range(-6, 6), randf_range(-6, 6), randf_range(-6, 6))
 	global_rotation = spawnpoint.global_rotation
 
 func _find_target() -> void:
 	if !multiplayer.is_server(): return
 	
-	await get_tree().create_timer(retarget_time if target != null else null_target_retarget_time).timeout
+	await get_tree().create_timer(retarget_time if target != null && target.shield > 0 else null_target_retarget_time).timeout
 	
-	var players : Array = get_tree().get_nodes_in_group(&"players")
-	if players.size() < 1:
+	var targets : Array
+	if type == NPCType.ENEMY:
+		targets = get_tree().get_nodes_in_group(&"players") + get_tree().get_nodes_in_group(&"ally_ships")
+	else:
+		targets = get_tree().get_nodes_in_group(&"enemy_ships")
+	
+	if targets.size() < 1:
 		_find_target()
 		return
-	var nearest_player : Node3D = players[0]
+	
+	var nearest_target : Node3D = targets[0]
 	var nearest_dist : float = INF
-	for p : Node3D in players:
+	for p : Node3D in targets:
 		var this_dist : float = p.global_position.distance_squared_to(self.global_position)
+		# more influence towards chasing a player
+		if p is PlayerShip: this_dist *= 0.5
+		
 		if this_dist < nearest_dist:
 			nearest_dist = this_dist
-			nearest_player = p
+			nearest_target = p
 	
-	target = nearest_player
+	target = nearest_target
 	_find_target()
 
 func _physics_process(delta: float) -> void:
 	if !multiplayer.is_server(): return
-	
 	# handle NPC input before base process
 	_control()
 	# base ship process
 	super(delta)
+	
+	# die if stuck TODO: this can be better
+	if sleeping && target != null:
+		shield = 0
+		queue_free()
 
 func _control() -> void:
 	if target == null || !target.is_inside_tree(): 
 		roll = 0
 		thrust = 0
 		pitch = 0
+		return
+	
+	if shield < 1:
 		return
 	
 	var live_reaction_time := reaction_time

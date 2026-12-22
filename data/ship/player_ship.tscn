@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://0m6pvw1u8dta"]
+
+[ext_resource type="PackedScene" uid="uid://5sqsvvg0m0ux" path="res://data/ship/ship.tscn" id="1_cqpr3"]
+[ext_resource type="Script" uid="uid://dricw25o2g6v5" path="res://src/player_ship.gd" id="2_y4s03"]
+
+[node name="Ship" unique_id=904914682 instance=ExtResource("1_cqpr3")]
+script = ExtResource("2_y4s03")
+
+[editable path="Mesh"]

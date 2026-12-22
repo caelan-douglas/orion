@@ -1,7 +1,7 @@
 extends Node
 class_name World
 
-const SHIP := preload("res://data/ship/ship.tscn")
+const SHIP := preload("res://data/ship/player_ship.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

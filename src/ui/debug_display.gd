@@ -9,10 +9,10 @@ var ping_ms : float = 0
 func _process(delta: float) -> void:
 	text = ""
 	if fps:
-		text += str("fps: ", Engine.get_frames_per_second(), "\n")
+		text += str("F ", Engine.get_frames_per_second())
 	if draw_calls:
-		text += str("dc:  ", Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), "\n")
-	text += str("ping:  ", ping_ms, "\n")
+		text += str("\nDC ", Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+	text += str("\nP ", ping_ms)
 
 func _ready() -> void:
 	_ping_update()

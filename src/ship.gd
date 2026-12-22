@@ -39,6 +39,16 @@ var shield : int = 100:
 			damage_particles.emitting = shield < 30
 var shield_max : int = 100
 
+var materials : Array[Material] = [
+	preload("res://data/ship/mat-ship_enemy.tres"),
+	preload("res://data/ship/mat-ship_ally.tres")
+]
+
+var material_index : int:
+	set(val):
+		mesh_inst.set_surface_override_material(0, materials[val])
+		material_index = val
+
 @export var worth_hit : int = 120
 @export var worth_kill : int = 300
 
@@ -48,6 +58,7 @@ var shield_max : int = 100
 @onready var raycast_ground : RayCast3D = $GroundCast
 @onready var damage_particles : GPUParticles3D = $DamageParticles
 @onready var ground_particles : GPUParticles3D = $GroundParticles
+@onready var mesh_inst : MeshInstance3D = $Mesh/ship
 
 func _ready() -> void:
 	if $PrimaryWeapons:
@@ -117,6 +128,7 @@ func _move() -> void:
 		linear_damp = pow(_get_airspeed(), 2) / drag
 	else:
 		linear_damp = 0
+		angular_damp = 0
 
 func _check_raycasts() -> void:
 	if raycast_ground.is_colliding() and _get_airspeed() > 10:
