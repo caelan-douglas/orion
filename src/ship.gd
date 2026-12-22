@@ -1,12 +1,6 @@
 extends RigidBody3D
 class_name Ship
 
-enum State {
-	NORMAL,
-	PLAYBACK
-}
-
-var _state : State = State.NORMAL
 var display_name : String = ""
 
 var accel_force : float = 55000

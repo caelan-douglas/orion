@@ -16,4 +16,21 @@ surface_material_override/0 = ExtResource("3_voj76")
 [node name="CollisionArea" parent="." index="7" unique_id=1865961005]
 collision_layer = 4
 
+[node name="DebugLabel" type="Label3D" parent="." index="13" unique_id=1895297890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+sorting_offset = 16384.0
+pixel_size = 0.0025
+billboard = 1
+no_depth_test = true
+fixed_size = true
+alpha_cut = 1
+texture_filter = 0
+render_priority = 32
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(1, 1, 1, 1)
+text = "FS 0
+RT 0"
+outline_size = 0
+
 [editable path="Mesh"]

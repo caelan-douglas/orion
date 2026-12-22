@@ -7,24 +7,29 @@ enum NPCType {
 }
 
 enum FlyingStyle {
-	TARGET
+	DIRECT,
+	INDIRECT,
 }
 
 var type : NPCType = NPCType.ENEMY
 var target : Node3D
-var reaction_time : float = 0.6
-var near_reaction_time : float = 0.9
+var target_pos : Vector3
+var reaction_time : float = randf_range(0.1, 0.7)
+var near_reaction_time : float = reaction_time + 0.2
 var null_target_retarget_time : float = 0.5
 var retarget_time : float = 20
-var flying_style : FlyingStyle = FlyingStyle.TARGET
+var flying_style : FlyingStyle = FlyingStyle.DIRECT
 
 @onready var fire_area : Area3D = $FireArea
 @onready var collision_area : Area3D = $CollisionArea
+@onready var debug_label : Label3D = $DebugLabel
 
 func _init() -> void:
 	if type == NPCType.ENEMY:
 		shield = 30
 		shield_max = 30
+	if randf() > 0.2:
+		flying_style = FlyingStyle.INDIRECT
 
 func _ready() -> void:
 	super()
@@ -84,6 +89,16 @@ func _find_target() -> void:
 
 func _physics_process(delta: float) -> void:
 	if !multiplayer.is_server(): return
+	var indirect_flying_strength : float = 1
+	if target != null:
+		if flying_style == FlyingStyle.INDIRECT:
+			indirect_flying_strength = clampf(1/(global_position.distance_squared_to(target_pos) * 0.0005), 0.1, 4)
+			# TODO: calculating dist every frame, do this elsewhere
+			target_pos = target_pos.lerp(target.global_position, delta * indirect_flying_strength)
+		else:
+			target_pos = target.global_position
+	if debug_label.visible:
+		debug_label.text = str("FS %s\nRT %.2f\nSTR %.2f" % [FlyingStyle.keys()[flying_style], reaction_time, indirect_flying_strength])
 	# handle NPC input before base process
 	_control()
 	# base ship process
@@ -114,7 +129,7 @@ func _control() -> void:
 			weapon.fire(-transform.basis.z)
 	
 	match flying_style:
-		FlyingStyle.TARGET:
+		_:
 			if target == null:
 				return
 			
@@ -129,7 +144,7 @@ func _control() -> void:
 func get_dot_to_target_from_basis(_dir : Vector3) -> int:
 	# relative to target left/right
 	var self_basis : Vector3 = _dir
-	var rel_pos : Vector3 = target.global_position - global_position
+	var rel_pos : Vector3 = target_pos - global_position
 	var dot : float = self_basis.dot(rel_pos)
 	# determines if self is on left or right side of target
 	return clampf(dot, -1, 1)

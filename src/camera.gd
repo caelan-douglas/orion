@@ -16,7 +16,7 @@ func _ready() -> void:
 		_debug_watch_npc_ship()
 
 func _debug_watch_npc_ship() -> void:
-	var npc_ships := get_tree().get_nodes_in_group(&"npc_ships")
+	var npc_ships := get_tree().get_nodes_in_group(&"ally_ships")
 	if npc_ships.size() > 0:
 		target = npc_ships[randi_range(0, npc_ships.size() - 1)]
 	await get_tree().create_timer(15).timeout
