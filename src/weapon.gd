@@ -24,7 +24,7 @@ func init_synchronizer() -> void:
 	ms.replication_config = SceneReplicationConfig.new()
 	ms.replication_config.add_property(^"heat".get_as_property_path())
 	ms.replication_config.property_set_replication_mode(^"heat".get_as_property_path(), SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
-	add_child(ms)
+	add_child(ms, true)
 
 func _update_heat() -> void:
 	await get_tree().create_timer(0.5).timeout

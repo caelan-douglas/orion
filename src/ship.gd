@@ -72,7 +72,7 @@ func _ready() -> void:
 	server_synchronizer.replication_config = SceneReplicationConfig.new()
 	server_synchronizer.replication_config.add_property(^"shield".get_as_property_path())
 	server_synchronizer.replication_config.property_set_replication_mode(^"shield".get_as_property_path(), SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
-	add_child(server_synchronizer)
+	add_child(server_synchronizer, true)
 
 # Only run by server
 @rpc("any_peer", "call_local", "reliable")

@@ -7,7 +7,7 @@ const SHIP := preload("res://data/ship/npc_ship.tscn")
 var wave : int = 0
 var ships_left : int = 0
 
-var base_ships : int = 8
+var base_ships : int = 12
 var additional_ships_per_wave : int = 4
 
 # Called when the node enters the scene tree for the first time.
@@ -17,7 +17,7 @@ func _ready() -> void:
 	ms.replication_config = SceneReplicationConfig.new()
 	ms.replication_config.add_property(^"ships_left".get_as_property_path())
 	ms.replication_config.property_set_replication_mode(^"ships_left".get_as_property_path(), SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
-	add_child(ms)
+	add_child(ms, true)
 	
 	Context.wave_handler = self
 	_next_wave()
