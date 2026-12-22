@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797907523|20755231217';
+const CACHE_VERSION = '1797910961|24192425505';
 /** @type {string} */
 const CACHE_PREFIX = 'Orion-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;

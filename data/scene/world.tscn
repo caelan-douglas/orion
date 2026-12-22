@@ -15,7 +15,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_24wfo"]
 shader = ExtResource("9_x8gyc")
-shader_parameter/albedo = Color(0.13983652, 0.20036072, 0.34402904, 1)
+shader_parameter/albedo = Color(0.075328805, 0.07248331, 0.21874496, 1)
 
 [sub_resource type="Sky" id="Sky_8bx0y"]
 sky_material = SubResource("ShaderMaterial_24wfo")
@@ -49,7 +49,7 @@ in_3d_space = true
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j1fxc"]
 render_priority = 0
 shader = ExtResource("8_x8gyc")
-shader_parameter/albedo = Color(0.5550004, 0.5874131, 0.92152065, 1)
+shader_parameter/albedo = Color(0.35409233, 0.36005136, 0.7865211, 1)
 shader_parameter/texture_albedo = SubResource("NoiseTexture2D_l016q")
 
 [node name="World" type="Node" unique_id=1474424047]
@@ -82,12 +82,13 @@ environment = SubResource("Environment_tvnvu")
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1274969115]
 transform = Transform3D(-0.8804773, 0.15502867, -0.44802415, 0, 0.9450229, 0.3270039, 0.47408807, 0.28791952, -0.83207136, 0, 0, 0)
 light_color = Color(0.60947216, 0.51143044, 0.7177517, 1)
+light_energy = 0.01
 directional_shadow_mode = 0
 directional_shadow_max_distance = 1024.0
 
 [node name="noel_terrain" parent="." unique_id=644195511 instance=ExtResource("6_x8gyc")]
 
-[node name="StaticBody3D" parent="noel_terrain/GEO-noel_terrain" parent_id_path=PackedInt32Array(644195511, 2091500506) index="0" unique_id=1848045756]
+[node name="StaticBody3D" parent="noel_terrain/GEO-noel_terrain" parent_id_path=PackedInt32Array(644195511, 445145052) index="0" unique_id=227220173]
 collision_layer = 5
 
 [node name="Clouds" type="MeshInstance3D" parent="." unique_id=573919555]

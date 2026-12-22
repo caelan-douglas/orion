@@ -20,6 +20,8 @@ var null_target_retarget_time : float = 0.5
 var retarget_time : float = 20
 var flying_style : FlyingStyle = FlyingStyle.DIRECT
 
+var _idle_time : float = 0
+
 @onready var fire_area : Area3D = $FireArea
 @onready var collision_area : Area3D = $CollisionArea
 @onready var debug_label : Label3D = $DebugLabel
@@ -28,8 +30,10 @@ func _init() -> void:
 	if type == NPCType.ENEMY:
 		shield = 30
 		shield_max = 30
-	if randf() > 0.2:
-		flying_style = FlyingStyle.INDIRECT
+		reaction_time = maxf(0.5, reaction_time)
+	else:
+		if randf() > 0.33:
+			flying_style = FlyingStyle.INDIRECT
 
 func _ready() -> void:
 	super()
@@ -105,7 +109,11 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 	
 	# die if stuck TODO: this can be better
-	if sleeping && target != null:
+	if linear_velocity.length() < 0.2:
+		_idle_time += delta
+	else:
+		_idle_time = 0
+	if _idle_time > 4 && target != null:
 		shield = 0
 		queue_free()
 
