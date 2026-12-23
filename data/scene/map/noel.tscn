@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://di4g4uvcttd5k"]
+
+[ext_resource type="PackedScene" uid="uid://bs7yc3lka4l7j" path="res://data/scene/map/map.tscn" id="1_sbaum"]
+[ext_resource type="Shader" uid="uid://cjp4bpr2u7pwr" path="res://data/shaders/sky.gdshader" id="1_w752o"]
+[ext_resource type="PackedScene" uid="uid://b2mr4vvqmahic" path="res://data/models/noel/noel_terrain.glb" id="2_sbaum"]
+[ext_resource type="Shader" uid="uid://n4raqh3jjioh" path="res://data/shaders/unshaded_dithered.gdshader" id="3_r5ppp"]
+[ext_resource type="FastNoiseLite" uid="uid://df3thfjfcd6du" path="res://data/noise/cloud_noise.tres" id="4_b5i16"]
+[ext_resource type="Script" uid="uid://xtsjixuv1dgg" path="res://src/clouds.gd" id="5_ixa1r"]
+[ext_resource type="Script" uid="uid://bu0f7r2x1kssm" path="res://src/spawnpoint.gd" id="6_6pvbc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r5ppp"]
+shader = ExtResource("1_w752o")
+shader_parameter/albedo = Color(0.075328805, 0.07248331, 0.21874496, 1)
+
+[sub_resource type="Sky" id="Sky_8bx0y"]
+sky_material = SubResource("ShaderMaterial_r5ppp")
+radiance_size = 0
+
+[sub_resource type="Environment" id="Environment_b5i16"]
+background_mode = 2
+background_color = Color(0.60568607, 0.7733099, 0.87160593, 1)
+sky = SubResource("Sky_8bx0y")
+tonemap_mode = 2
+fog_mode = 1
+fog_light_color = Color(0.2302536, 0.27511308, 0.43520835, 1)
+fog_sun_scatter = 0.42
+fog_density = 1.0
+fog_depth_curve = 0.30778614
+fog_depth_begin = 512.0
+fog_depth_end = 1024.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ixa1r"]
+size = Vector2(2048, 2048)
+
+[sub_resource type="Gradient" id="Gradient_6pvbc"]
+offsets = PackedFloat32Array(0.3559322, 0.43008474)
+colors = PackedColorArray(1, 1, 1, 0.50980395, 0, 0, 0, 0)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_l016q"]
+noise = ExtResource("4_b5i16")
+color_ramp = SubResource("Gradient_6pvbc")
+in_3d_space = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2wotc"]
+render_priority = 0
+shader = ExtResource("3_r5ppp")
+shader_parameter/albedo = Color(0.35409233, 0.36005136, 0.7865211, 1)
+shader_parameter/texture_albedo = SubResource("NoiseTexture2D_l016q")
+
+[sub_resource type="Gradient" id="Gradient_61dwt"]
+offsets = PackedFloat32Array(0.3559322, 0.43008474)
+colors = PackedColorArray(1, 1, 1, 0.50980395, 0, 0, 0, 0)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sq1fp"]
+noise = ExtResource("4_b5i16")
+color_ramp = SubResource("Gradient_61dwt")
+in_3d_space = true
+
+[node name="Map" unique_id=1331125275 instance=ExtResource("1_sbaum")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="3" unique_id=954653215]
+environment = SubResource("Environment_b5i16")
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="." index="4" unique_id=579117044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 255, 0)
+intensity = 0.5
+size = Vector3(2048, 512, 2048)
+origin_offset = Vector3(0, -192, 0)
+
+[node name="Sun" type="DirectionalLight3D" parent="." index="5" unique_id=989607853]
+transform = Transform3D(-0.8804774, 0.15502867, -0.44802418, 0, 0.945023, 0.32700393, 0.47408813, 0.28791955, -0.8320714, 0, 0, 0)
+light_color = Color(0.60947216, 0.51143044, 0.7177517, 1)
+light_energy = 0.01
+directional_shadow_mode = 0
+directional_shadow_max_distance = 1024.0
+
+[node name="noel_terrain" parent="." index="6" unique_id=1802209137 instance=ExtResource("2_sbaum")]
+
+[node name="GEO-noel_terrain" parent="noel_terrain" index="0" unique_id=1252667516]
+layers = 5
+
+[node name="StaticBody3D" parent="noel_terrain/GEO-noel_terrain" index="0" unique_id=1534562365]
+collision_layer = 5
+
+[node name="Clouds" type="MeshInstance3D" parent="." index="7" unique_id=811563021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 128, 0)
+layers = 4
+gi_mode = 0
+mesh = SubResource("PlaneMesh_ixa1r")
+surface_material_override/0 = SubResource("ShaderMaterial_2wotc")
+script = ExtResource("5_ixa1r")
+_noise_tex = SubResource("NoiseTexture2D_sq1fp")
+
+[node name="Spawnpoint" type="Marker3D" parent="." index="8" unique_id=1053219932]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 209.36519, 42.57286)
+script = ExtResource("6_6pvbc")
+
+[node name="Spawnpoint2" type="Marker3D" parent="." index="9" unique_id=197971414]
+transform = Transform3D(-0.8114847, 0, -0.5843736, 0, 1, 0, 0.5843736, 0, -0.8114847, -95.08403, 23.935022, -300.07098)
+script = ExtResource("6_6pvbc")
+
+[node name="Spawnpoint3" type="Marker3D" parent="." index="10" unique_id=904398406]
+transform = Transform3D(-0.9373877, -0.13190407, 0.3223438, 0, 0.9255106, 0.37872168, -0.34828755, 0.35500908, -0.86756223, 151.96657, 245.62206, -365.92673)
+script = ExtResource("6_6pvbc")
+
+[node name="NPCSpawnpoint" type="Marker3D" parent="." index="11" unique_id=225758446]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 66.2758, 209.36517, -111.766556)
+script = ExtResource("6_6pvbc")
+for_player = false
+
+[node name="NPCSpawnpoint3" type="Marker3D" parent="." index="12" unique_id=18133464]
+transform = Transform3D(-0.751664, 0, 0.6595462, 0, 1, 0, -0.6595462, 0, -0.751664, 232.17723, 117.30957, -212.43512)
+script = ExtResource("6_6pvbc")
+for_player = false
+
+[node name="NPCSpawnpoint4" type="Marker3D" parent="." index="13" unique_id=561661292]
+transform = Transform3D(0.99995923, 0, 0.009023845, 0, 1, 0, -0.009023845, 0, 0.99995923, 89.36932, -115.892334, 27.985046)
+script = ExtResource("6_6pvbc")
+for_player = false
+
+[node name="NPCSpawnpoint5" type="Marker3D" parent="." index="14" unique_id=1436865777]
+transform = Transform3D(-0.50808966, 0, 0.86130416, 0, 1, 0, -0.86130416, 0, -0.50808966, 15.243423, 41.795425, -226.79364)
+script = ExtResource("6_6pvbc")
+for_player = false
+
+[node name="CaveLight" type="OmniLight3D" parent="." index="15" unique_id=1346245530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.22263, -107.37696, -33.73137)
+light_color = Color(0.95395476, 0.673555, 0.49894053, 1)
+light_energy = 256.0
+light_bake_mode = 0
+light_cull_mask = 4294967292
+omni_range = 128.0
+
+[editable path="noel_terrain"]

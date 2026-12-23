@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bs7yc3lka4l7j"]
+
+[ext_resource type="PackedScene" uid="uid://bbgjr8qcsv6ay" path="res://data/scene/ui/hud.tscn" id="1_vdoke"]
+[ext_resource type="Script" uid="uid://xavsgwysnk42" path="res://data/scene/wave_handler.gd" id="2_twr6s"]
+[ext_resource type="PackedScene" uid="uid://n8acj8vccjhg" path="res://data/scene/results_screen.tscn" id="3_u22y2"]
+[ext_resource type="Script" uid="uid://b8qo8nh8d70xw" path="res://src/ally_handler.gd" id="4_bxse1"]
+
+[node name="Map" type="Node" unique_id=1331125275]
+
+[node name="HUD" parent="." unique_id=2084864968 instance=ExtResource("1_vdoke")]
+
+[node name="WaveHandler" type="Node" parent="." unique_id=323056103]
+script = ExtResource("2_twr6s")
+
+[node name="ResultsScreen" parent="WaveHandler" unique_id=1580656192 instance=ExtResource("3_u22y2")]
+visible = false
+
+[node name="AllyHandler" type="Node" parent="." unique_id=1543339526]
+script = ExtResource("4_bxse1")

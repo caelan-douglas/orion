@@ -17,8 +17,6 @@ func _on_window_focus_exited() -> void:
 func _on_host() -> void:
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
-	# TODO: debug
-	$HUD/ServerText.visible = true
 
 func _on_peer_connected(id : int) -> void:
 	spawn_ship(id)

@@ -1,153 +1,21 @@
 [gd_scene format=3 uid="uid://c52c0ugp626tx"]
 
 [ext_resource type="Script" uid="uid://b6csstjgn6hbl" path="res://src/world.gd" id="1_dogj6"]
-[ext_resource type="Script" uid="uid://xavsgwysnk42" path="res://data/scene/wave_handler.gd" id="2_24wfo"]
 [ext_resource type="PackedScene" uid="uid://u6c4sdvul4l8" path="res://data/scene/camera.tscn" id="2_dogj6"]
-[ext_resource type="Script" uid="uid://xtsjixuv1dgg" path="res://src/clouds.gd" id="3_24wfo"]
 [ext_resource type="PackedScene" uid="uid://nrogp80imjoe" path="res://data/scene/ui/pause_hud.tscn" id="3_dogj6"]
-[ext_resource type="Script" uid="uid://b8qo8nh8d70xw" path="res://src/ally_handler.gd" id="5_24wfo"]
-[ext_resource type="PackedScene" uid="uid://n8acj8vccjhg" path="res://data/scene/results_screen.tscn" id="5_tvnvu"]
-[ext_resource type="PackedScene" uid="uid://b2mr4vvqmahic" path="res://data/models/noel/noel_terrain.glb" id="6_x8gyc"]
-[ext_resource type="FastNoiseLite" uid="uid://df3thfjfcd6du" path="res://data/noise/cloud_noise.tres" id="7_x8gyc"]
-[ext_resource type="PackedScene" uid="uid://bbgjr8qcsv6ay" path="res://data/scene/ui/hud.tscn" id="8_dogj6"]
-[ext_resource type="Script" uid="uid://bu0f7r2x1kssm" path="res://src/spawnpoint.gd" id="8_k5vj1"]
-[ext_resource type="Shader" uid="uid://n4raqh3jjioh" path="res://data/shaders/unshaded_dithered.gdshader" id="8_x8gyc"]
-[ext_resource type="Shader" uid="uid://cjp4bpr2u7pwr" path="res://data/shaders/sky.gdshader" id="9_x8gyc"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_24wfo"]
-shader = ExtResource("9_x8gyc")
-shader_parameter/albedo = Color(0.075328805, 0.07248331, 0.21874496, 1)
-
-[sub_resource type="Sky" id="Sky_8bx0y"]
-sky_material = SubResource("ShaderMaterial_24wfo")
-radiance_size = 0
-
-[sub_resource type="Environment" id="Environment_tvnvu"]
-background_mode = 2
-background_color = Color(0.60568607, 0.7733099, 0.87160593, 1)
-sky = SubResource("Sky_8bx0y")
-tonemap_mode = 2
-fog_mode = 1
-fog_light_color = Color(0.2302536, 0.27511308, 0.43520835, 1)
-fog_sun_scatter = 0.42
-fog_density = 1.0
-fog_depth_curve = 0.30778614
-fog_depth_begin = 512.0
-fog_depth_end = 1024.0
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_j1fxc"]
-size = Vector2(2048, 2048)
-
-[sub_resource type="Gradient" id="Gradient_61dwt"]
-offsets = PackedFloat32Array(0.3559322, 0.43008474)
-colors = PackedColorArray(1, 1, 1, 0.50980395, 0, 0, 0, 0)
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_l016q"]
-noise = ExtResource("7_x8gyc")
-color_ramp = SubResource("Gradient_61dwt")
-in_3d_space = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_j1fxc"]
-render_priority = 0
-shader = ExtResource("8_x8gyc")
-shader_parameter/albedo = Color(0.35409233, 0.36005136, 0.7865211, 1)
-shader_parameter/texture_albedo = SubResource("NoiseTexture2D_l016q")
+[ext_resource type="PackedScene" uid="uid://di4g4uvcttd5k" path="res://data/scene/map/noel.tscn" id="8_ku3kj"]
 
 [node name="World" type="Node" unique_id=1474424047]
 script = ExtResource("1_dogj6")
 
-[node name="HUD" parent="." unique_id=2084864968 instance=ExtResource("8_dogj6")]
+[node name="Camera" parent="." unique_id=1336777514 instance=ExtResource("2_dogj6")]
+transform = Transform3D(0.70913935, 0.079256184, -0.7005996, 0, 0.993662, 0.11240921, 0.70506835, -0.0797138, 0.7046448, -117.0007, 54.581192, 133.48288)
 
 [node name="PauseHUD" parent="." unique_id=774631637 instance=ExtResource("3_dogj6")]
 visible = false
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=2031636542]
-_spawnable_scenes = PackedStringArray("uid://0m6pvw1u8dta", "uid://b7rsmft8v6dcy", "uid://eljip0eqjn6u")
+_spawnable_scenes = PackedStringArray("uid://0m6pvw1u8dta", "uid://b7rsmft8v6dcy", "uid://eljip0eqjn6u", "uid://di4g4uvcttd5k")
 spawn_path = NodePath("..")
 
-[node name="WaveHandler" type="Node" parent="." unique_id=1267368445]
-script = ExtResource("2_24wfo")
-
-[node name="ResultsScreen" parent="WaveHandler" unique_id=1580656192 instance=ExtResource("5_tvnvu")]
-visible = false
-
-[node name="AllyHandler" type="Node" parent="." unique_id=41938838]
-script = ExtResource("5_24wfo")
-
-[node name="ReflectionProbe" type="ReflectionProbe" parent="." unique_id=317568719]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 255, 0)
-intensity = 0.5
-size = Vector3(2048, 512, 2048)
-origin_offset = Vector3(0, -192, 0)
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1574707697]
-environment = SubResource("Environment_tvnvu")
-
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1274969115]
-transform = Transform3D(-0.8804773, 0.15502867, -0.44802415, 0, 0.9450229, 0.3270039, 0.47408807, 0.28791952, -0.83207136, 0, 0, 0)
-light_color = Color(0.60947216, 0.51143044, 0.7177517, 1)
-light_energy = 0.01
-directional_shadow_mode = 0
-directional_shadow_max_distance = 1024.0
-
-[node name="noel_terrain" parent="." unique_id=644195511 instance=ExtResource("6_x8gyc")]
-
-[node name="GEO-noel_terrain" parent="noel_terrain" index="0" unique_id=1252667516]
-layers = 5
-
-[node name="StaticBody3D" parent="noel_terrain/GEO-noel_terrain" index="0" unique_id=1534562365]
-collision_layer = 5
-
-[node name="Clouds" type="MeshInstance3D" parent="." unique_id=573919555]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 128, 0)
-layers = 4
-gi_mode = 0
-mesh = SubResource("PlaneMesh_j1fxc")
-surface_material_override/0 = SubResource("ShaderMaterial_j1fxc")
-script = ExtResource("3_24wfo")
-_noise_tex = SubResource("NoiseTexture2D_l016q")
-
-[node name="Spawnpoint" type="Marker3D" parent="." unique_id=1335194921]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 209.36519, 42.57286)
-script = ExtResource("8_k5vj1")
-
-[node name="Spawnpoint2" type="Marker3D" parent="." unique_id=1347302609]
-transform = Transform3D(-0.8114847, 0, -0.5843736, 0, 1, 0, 0.5843736, 0, -0.8114847, -95.08403, 23.935022, -300.07098)
-script = ExtResource("8_k5vj1")
-
-[node name="Spawnpoint3" type="Marker3D" parent="." unique_id=1990492682]
-transform = Transform3D(-0.9373877, -0.13190407, 0.3223438, 0, 0.9255106, 0.37872168, -0.34828755, 0.35500908, -0.86756223, 151.96657, 245.62206, -365.92673)
-script = ExtResource("8_k5vj1")
-
-[node name="NPCSpawnpoint" type="Marker3D" parent="." unique_id=1972683471]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 66.2758, 209.36517, -111.766556)
-script = ExtResource("8_k5vj1")
-for_player = false
-
-[node name="NPCSpawnpoint3" type="Marker3D" parent="." unique_id=968456205]
-transform = Transform3D(-0.751664, 0, 0.6595462, 0, 1, 0, -0.6595462, 0, -0.751664, 232.17723, 117.30957, -212.43512)
-script = ExtResource("8_k5vj1")
-for_player = false
-
-[node name="NPCSpawnpoint4" type="Marker3D" parent="." unique_id=268445813]
-transform = Transform3D(0.99995923, 0, 0.009023845, 0, 1, 0, -0.009023845, 0, 0.99995923, 89.36932, -115.892334, 27.985046)
-script = ExtResource("8_k5vj1")
-for_player = false
-
-[node name="NPCSpawnpoint5" type="Marker3D" parent="." unique_id=268607679]
-transform = Transform3D(-0.50808966, 0, 0.86130416, 0, 1, 0, -0.86130416, 0, -0.50808966, 15.243423, 41.795425, -226.79364)
-script = ExtResource("8_k5vj1")
-for_player = false
-
-[node name="Camera" parent="." unique_id=1336777514 instance=ExtResource("2_dogj6")]
-transform = Transform3D(0.70913935, 0.079256184, -0.7005996, 0, 0.993662, 0.11240921, 0.70506835, -0.0797138, 0.7046448, -117.0007, 54.581192, 133.48288)
-
-[node name="CaveLight" type="OmniLight3D" parent="." unique_id=1617789017]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.22263, -107.37696, -33.73137)
-light_color = Color(0.95395476, 0.673555, 0.49894053, 1)
-light_energy = 256.0
-light_bake_mode = 0
-light_cull_mask = 4294967292
-omni_range = 128.0
-
-[editable path="noel_terrain"]
+[node name="Map" parent="." unique_id=1331125275 instance=ExtResource("8_ku3kj")]
