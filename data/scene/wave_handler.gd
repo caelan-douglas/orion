@@ -73,14 +73,12 @@ func reset() -> void:
 	if Context.player != null:
 		Context.player.go_to_spawn()
 	
-	for ship : NPCShip in get_tree().get_nodes_in_group(&"enemy_ships"):
-		ship.queue_free()
-	
-	wave = 0
-	team_lives = 2
-	_next_wave()
-	
 	if multiplayer.is_server():
+		wave = 0
+		team_lives = 2
+		_next_wave()
+		for ship : NPCShip in get_tree().get_nodes_in_group(&"enemy_ships"):
+			ship.queue_free()
 		for p : PlayerShip in get_tree().get_nodes_in_group(&"players"):
 			p.shield = p.shield_max
 	
