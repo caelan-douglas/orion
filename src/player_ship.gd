@@ -13,6 +13,7 @@ var crosshair_pos : Vector2 = Vector2.ZERO
 var invert_y : bool = false
 
 @onready var _terrain_area : Area3D = $TerrainArea
+@onready var _crosshair : Node3D = $Crosshair
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(int(name))
@@ -30,7 +31,7 @@ func _ready() -> void:
 		w.init_synchronizer()
 	
 	if is_multiplayer_authority():
-		$Crosshair.visible = true
+		_crosshair.visible = true
 		Context.player = self
 		Context.camera.target = self
 		_check_terrain()
@@ -120,11 +121,11 @@ func _handle_input() -> void:
 			weapon_dir += transform.basis.y * Input.get_axis("aim_down", "aim_up") * AIM_RANGE
 			weapon_dir += transform.basis.x * Input.get_axis("aim_left", "aim_right") * AIM_RANGE
 		else:
-			weapon_dir += transform.basis.y * crosshair_pos.y * AIM_RANGE
-			weapon_dir += transform.basis.x * crosshair_pos.x * AIM_RANGE
+			weapon_dir += Context.camera.transform.basis.y * crosshair_pos.y * AIM_RANGE
+			weapon_dir += Context.camera.transform.basis.x * crosshair_pos.x * AIM_RANGE
 		# update visual
-		if $Crosshair:
-			$Crosshair.global_position = global_position + (weapon_dir * 35)
+		if _crosshair:
+			_crosshair.global_position = global_position + (weapon_dir * 35)
 	
 	if Input.is_action_pressed("fire_primary"):
 		for weapon : Weapon in weapons:
@@ -137,7 +138,6 @@ func _handle_input() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		var crosshair_delta : Vector2 = event.relative.rotated(rotation.z - Context.camera.rotation.z)
-		crosshair_pos.x += crosshair_delta.x * aim_sensitivity
-		crosshair_pos.y += -crosshair_delta.y * aim_sensitivity
+		crosshair_pos.x += event.relative.x * aim_sensitivity
+		crosshair_pos.y += -event.relative.y * aim_sensitivity
 		crosshair_pos = crosshair_pos.limit_length(1.4)
