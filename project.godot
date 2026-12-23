@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Orion"
-config/version="beta 0.2.3"
+config/version="beta 0.2.4"
 run/main_scene="uid://ds120oui5twv4"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Orion"

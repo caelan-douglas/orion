@@ -3,10 +3,16 @@
 [ext_resource type="StyleBox" uid="uid://ir43cpyhnpm3" path="res://data/theme/button_stylebox_hover.tres" id="1_8doc8"]
 [ext_resource type="StyleBox" uid="uid://30emkc7siwi" path="res://data/theme/button_stylebox.tres" id="1_uiit7"]
 [ext_resource type="StyleBox" uid="uid://brhdn1opi6wsp" path="res://data/theme/button_stylebox_pressed.tres" id="3_yoa6b"]
+[ext_resource type="Texture2D" uid="uid://df5b3h2hidjfq" path="res://data/textures/ui/check_on.png" id="4_10gdg"]
 [ext_resource type="StyleBox" uid="uid://cjwl5hhes4m7j" path="res://data/theme/lineedit.tres" id="4_e74n4"]
 [ext_resource type="StyleBox" uid="uid://bgpekpnxu67ri" path="res://data/theme/lineedit_focused.tres" id="4_vjq4v"]
 [ext_resource type="StyleBox" uid="uid://bjc2e2iy6wi2y" path="res://data/theme/panel.tres" id="5_vjq4v"]
+[ext_resource type="Texture2D" uid="uid://b8cxds5uqgnjg" path="res://data/textures/ui/check_off.png" id="5_wwcgx"]
 [ext_resource type="FontFile" uid="uid://dhukwxw0ghs4m" path="res://data/font/cd9x5.ttf" id="7_8doc8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g80h1"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qfra2"]
 bg_color = Color(1, 1, 1, 1)
@@ -36,6 +42,19 @@ Button/styles/normal = ExtResource("1_uiit7")
 Button/styles/normal_mirrored = ExtResource("1_uiit7")
 Button/styles/pressed = ExtResource("3_yoa6b")
 Button/styles/pressed_mirrored = ExtResource("3_yoa6b")
+CheckButton/icons/checked = ExtResource("4_10gdg")
+CheckButton/icons/unchecked = ExtResource("5_wwcgx")
+CheckButton/styles/disabled = SubResource("StyleBoxEmpty_g80h1")
+CheckButton/styles/disabled_mirrored = SubResource("StyleBoxEmpty_g80h1")
+CheckButton/styles/focus = SubResource("StyleBoxEmpty_g80h1")
+CheckButton/styles/hover = SubResource("StyleBoxEmpty_g80h1")
+CheckButton/styles/hover_mirrored = SubResource("StyleBoxEmpty_g80h1")
+CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_g80h1")
+CheckButton/styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_g80h1")
+CheckButton/styles/normal = SubResource("StyleBoxEmpty_g80h1")
+CheckButton/styles/normal_mirrored = SubResource("StyleBoxEmpty_g80h1")
+CheckButton/styles/pressed = SubResource("StyleBoxEmpty_g80h1")
+CheckButton/styles/pressed_mirrored = SubResource("StyleBoxEmpty_g80h1")
 LineEdit/styles/focus = ExtResource("4_vjq4v")
 LineEdit/styles/normal = ExtResource("4_e74n4")
 Panel/styles/panel = ExtResource("5_vjq4v")

@@ -38,7 +38,7 @@ func _wave() -> void:
 	await get_tree().create_timer(1).timeout
 	
 	ships_left = 0
-	for ship : NPCShip in get_tree().get_nodes_in_group(&"npc_ships"):
+	for ship : NPCShip in get_tree().get_nodes_in_group(&"enemy_ships"):
 		if ship.shield > 0:
 			ships_left += 1
 	

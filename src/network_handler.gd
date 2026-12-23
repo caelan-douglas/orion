@@ -60,7 +60,7 @@ func _setup_client_auth_callback() -> void:
 		sm.peer_authentication_failed.connect(_on_client_authentication_failed)
 	sm.auth_timeout = AUTH_TIMEOUT
 	sm.auth_callback = func(peer_id: int, payload: PackedByteArray) -> void:
-		sm.send_auth(1, JSON.stringify({"display_name": Context.display_name, "version": str(ProjectSettings.get_setting("application/config/version"))}).to_utf8_buffer())
+		sm.send_auth(1, JSON.stringify({"display_name": Data.prefs["display_name"], "version": str(ProjectSettings.get_setting("application/config/version"))}).to_utf8_buffer())
 		sm.complete_auth(peer_id)
 		get_tree().change_scene_to_file("res://data/scene/world.tscn")
 

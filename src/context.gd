@@ -2,10 +2,6 @@ extends Node
 signal player_data_updated
 
 var is_using_controller : bool
-var display_name : String = "Pilot %s" % [randi_range(0, 1024)]:
-	set(val):
-		display_name = val
-		Data.save_file()
 # TODO: only on server right now
 var player_data : Dictionary = {}
 var paused : bool:

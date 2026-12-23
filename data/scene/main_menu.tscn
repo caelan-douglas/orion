@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://d0jqr4nikiltv" path="res://data/audio/blip.ogg" id="3_j8xr3"]
 [ext_resource type="PackedScene" uid="uid://b0th0cipe8hd0" path="res://data/scene/ui/server_entry.tscn" id="5_mhngx"]
 [ext_resource type="FontFile" uid="uid://du2qjd0c4hwjl" path="res://data/font/cdpixelbig.ttf" id="6_mhngx"]
+[ext_resource type="Script" uid="uid://dfin783v4yx4h" path="res://src/ui/data_control.gd" id="6_wrmbb"]
 [ext_resource type="Shader" uid="uid://cjp4bpr2u7pwr" path="res://data/shaders/sky.gdshader" id="8_7encc"]
 [ext_resource type="Script" uid="uid://xtsjixuv1dgg" path="res://src/clouds.gd" id="9_mhngx"]
 [ext_resource type="Shader" uid="uid://n4raqh3jjioh" path="res://data/shaders/unshaded_dithered.gdshader" id="10_0euq3"]
@@ -147,8 +148,20 @@ placeholder_text = "display name"
 context_menu_enabled = false
 script = ExtResource("2_j8xr3")
 
-[node name="Control" type="Control" parent="CanvasLayer/List2" unique_id=1974215676]
-custom_minimum_size = Vector2(0, 32)
+[node name="InvertY" type="CheckButton" parent="CanvasLayer/List2" unique_id=90319775]
+layout_mode = 2
+text = "Invert Y"
+script = ExtResource("6_wrmbb")
+pref = "invert_y"
+
+[node name="LockCameraHorizon" type="CheckButton" parent="CanvasLayer/List2" unique_id=531896917]
+layout_mode = 2
+text = "Lock Camera Horizon"
+script = ExtResource("6_wrmbb")
+pref = "lock_camera_horizon"
+
+[node name="Spacer" type="Control" parent="CanvasLayer/List2" unique_id=1974215676]
+custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 
 [node name="Servers" type="RichTextLabel" parent="CanvasLayer/List2" unique_id=1426394581]

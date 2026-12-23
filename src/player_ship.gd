@@ -10,6 +10,8 @@ var last_velocity : Vector3 = Vector3.ZERO
 var aim_sensitivity : float = 0.02
 var crosshair_pos : Vector2 = Vector2.ZERO
 
+var invert_y : bool = false
+
 @onready var _terrain_area : Area3D = $TerrainArea
 
 func _enter_tree() -> void:
@@ -21,6 +23,8 @@ func _ready() -> void:
 	go_to_spawn()
 	
 	body_entered.connect(_on_body_entered)
+	Data.pref_changed.connect(_on_pref_changed)
+	_on_pref_changed()
 	
 	for w in weapons:
 		w.init_synchronizer()
@@ -49,6 +53,9 @@ func _on_body_entered(body : PhysicsBody3D) -> void:
 	if damage_rel_vel < 0.01: return
 	
 	shield = shield - damage_rel_vel * 55
+
+func _on_pref_changed() -> void:
+	invert_y = Data.prefs["invert_y"] as bool
 
 @rpc("any_peer", "call_local", "reliable")
 func go_to_spawn() -> void:
@@ -102,7 +109,7 @@ func _handle_input() -> void:
 	else:
 		thrust += 0.01
 	
-	pitch = Input.get_axis("pitch_down", "pitch_up")
+	pitch = Input.get_axis("pitch_up", "pitch_down") if invert_y else Input.get_axis("pitch_down", "pitch_up")
 	roll = Input.get_axis("roll_left", "roll_right")
 
 	var weapon_dir : Vector3 = -transform.basis.z
