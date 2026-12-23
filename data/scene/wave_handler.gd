@@ -7,7 +7,7 @@ const SHIP := preload("res://data/ship/npc_ship.tscn")
 @onready var results_screen : CanvasLayer = $ResultsScreen
 
 var wave : int = 0
-var team_lives : int = 3:
+var team_lives : int = 2:
 	set(val):
 		team_lives = val
 		if team_lives < 0:
@@ -63,3 +63,24 @@ func _end() -> void:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	results_screen.visible = true
+
+func reset() -> void:
+	# TODO: proper reset here, probably move this somewhere else
+	# also refactor into map so that world is not multiplayer root
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	if Context.player != null:
+		Context.player.go_to_spawn()
+	
+	for ship : NPCShip in get_tree().get_nodes_in_group(&"enemy_ships"):
+		ship.queue_free()
+	
+	wave = 0
+	team_lives = 2
+	_next_wave()
+	
+	if multiplayer.is_server():
+		for p : PlayerShip in get_tree().get_nodes_in_group(&"players"):
+			p.shield = p.shield_max
+	

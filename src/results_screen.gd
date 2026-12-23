@@ -5,9 +5,11 @@ var player_entry : PackedScene = preload("res://data/scene/ui/results_screen_pla
 @export var player_list : GridContainer
 @export var client_label : RichTextLabel
 @export var total_due_label : RichTextLabel
+@export var continue_button : Button
 
 @onready var animator : AnimationPlayer = $AnimationPlayer
-@onready var continue_button : Button = $Continue
+
+var vote : Vote
 
 func _ready() -> void:
 	visible = false
@@ -31,3 +33,19 @@ func _on_visiblity_changed() -> void:
 				total += Context.player_data[str(this_id)]["wave_damage"] as float
 				
 			total_due_label.text = str("$", int(total))
+		
+		vote = Vote.new()
+		add_child(vote, true)
+		continue_button.pressed.connect(vote.cast_uncast.rpc_id.bind(1))
+		vote.vote_cast.connect(_on_vote_cast)
+		vote.vote_finished.connect(_on_vote_finished)
+		_on_vote_cast()
+
+func _on_vote_cast() -> void:
+	continue_button.text = "Continue %s/%s" % [vote.votes.size(), multiplayer.get_peers().size()]
+
+func _on_vote_finished() -> void:
+	visible = false
+	Context.wave_handler.reset()
+	#if multiplayer.is_server():
+	#	get_tree().change_scene_to_file("res://data/scene/world.tscn")

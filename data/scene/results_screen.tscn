@@ -45,13 +45,14 @@ _data = {
 &"reveal": SubResource("Animation_y2esf")
 }
 
-[node name="ResultsScreen" type="CanvasLayer" unique_id=1580656192 node_paths=PackedStringArray("player_list", "client_label", "total_due_label")]
+[node name="ResultsScreen" type="CanvasLayer" unique_id=1580656192 node_paths=PackedStringArray("player_list", "client_label", "total_due_label", "continue_button")]
 process_mode = 3
 layer = 2
 script = ExtResource("1_ixjpm")
 player_list = NodePath("Printout/VBoxContainer/GridContainer")
 client_label = NodePath("Printout/VBoxContainer/HBoxContainer/VBoxContainer/PlanetName")
 total_due_label = NodePath("Printout/VBoxContainer/HBoxContainer/VBoxContainer2/TotalDue")
+continue_button = NodePath("Continue")
 
 [node name="Printout" type="PanelContainer" parent="." unique_id=2052195626]
 custom_minimum_size = Vector2(284, 0)
@@ -75,10 +76,9 @@ layout_mode = 2
 layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("2_y2esf")
-text = "Invoice"
+text = "Invoice for the Services Of"
 fit_content = true
 scroll_active = false
-horizontal_alignment = 2
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Printout/VBoxContainer" unique_id=1639327523]
 layout_mode = 2
@@ -169,13 +169,13 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 59.0
+offset_left = 25.5
 offset_top = -30.0
-offset_right = 119.0
+offset_right = 120.5
 offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "Continue"
+text = "Continue 0/4"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=380757223]
 libraries/ = SubResource("AnimationLibrary_6xxsv")
