@@ -23,7 +23,7 @@ var secondary_weapon_heat : int:
 	get:
 		return weapons[1].heat
 
-var shield : int = 100:
+var shield : int = 60:
 	set(val):
 		if val < shield:
 			if hit_audio:
@@ -31,7 +31,8 @@ var shield : int = 100:
 		shield = val
 		if damage_particles:
 			damage_particles.emitting = shield < 30
-var shield_max : int = 100
+		_on_shield_changed()
+var shield_max : int = 60
 
 var materials : Array[Material] = [
 	preload("res://data/ship/mat-ship_enemy.tres"),
@@ -92,9 +93,16 @@ func on_hit(by_whom : int = 0) -> void:
 				print(Context.player_data)
 				Context.update_peer_data()
 
+func _on_shield_changed() -> void:
+	pass
+
 func update_shield() -> void:
 	if !multiplayer.is_server(): return
 	
+	# stop regenerating once dead
+	if shield < 1: return
+	
+	# regen
 	shield = shield + 2
 	shield = clampi(shield, 0, shield_max)
 	await get_tree().create_timer(1).timeout

@@ -17,4 +17,5 @@ script = ExtResource("1_1y5tc")
 stream = SubResource("AudioStreamRandomizer_a3i0i")
 volume_db = -16.0
 max_db = -16.0
+bus = &"SFX"
 doppler_tracking = 2

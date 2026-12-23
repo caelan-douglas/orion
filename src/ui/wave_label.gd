@@ -3,6 +3,7 @@ extends Label
 enum InfoType {
 	ENEMIES_LEFT,
 	WAVE_DAMAGE,
+	LIVES_LEFT
 }
 
 @export var show_what : InfoType
@@ -14,6 +15,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if show_what == InfoType.ENEMIES_LEFT:
 		text = "LEFT %s" % [Context.wave_handler.ships_left]
+	if show_what == InfoType.LIVES_LEFT:
+		text = "TEAM LIVES %s" % [Context.wave_handler.team_lives]
 
 func _on_player_data_updated() -> void:
 	if show_what == InfoType.WAVE_DAMAGE:

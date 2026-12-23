@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://n8acj8vccjhg"]
+
+[ext_resource type="StyleBox" uid="uid://bao8k4lxl5f8b" path="res://data/theme/printout_stylebox.tres" id="1_bviet"]
+[ext_resource type="Script" uid="uid://b1ouagf6stnkh" path="res://src/results_screen.gd" id="1_ixjpm"]
+[ext_resource type="FontFile" uid="uid://b4ilmche6ayxc" path="res://data/font/cd12x6.ttf" id="2_62e6x"]
+[ext_resource type="FontFile" uid="uid://dhukwxw0ghs4m" path="res://data/font/cd9x5.ttf" id="2_y2esf"]
+[ext_resource type="FontFile" uid="uid://dwc14rpwim6yo" path="res://data/font/cdpixelserif.ttf" id="4_6xxsv"]
+[ext_resource type="FontFile" uid="uid://4cgey5nyftyt" path="res://data/font/cdnarrow.ttf" id="5_y2esf"]
+
+[sub_resource type="Animation" id="Animation_6xxsv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Printout:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_y2esf"]
+resource_name = "reveal"
+length = 3.5
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Printout:offset_transform_position")
+tracks/0/interp = 5
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.2007, 2, 2.201, 3, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 250), Vector2(0, 166), Vector2(0, 166), Vector2(0, 83), Vector2(0, 83), Vector2(0, 20), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6xxsv"]
+_data = {
+&"RESET": SubResource("Animation_6xxsv"),
+&"reveal": SubResource("Animation_y2esf")
+}
+
+[node name="ResultsScreen" type="CanvasLayer" unique_id=1580656192 node_paths=PackedStringArray("player_list", "client_label", "total_due_label")]
+process_mode = 3
+layer = 2
+script = ExtResource("1_ixjpm")
+player_list = NodePath("Printout/VBoxContainer/GridContainer")
+client_label = NodePath("Printout/VBoxContainer/HBoxContainer/VBoxContainer/PlanetName")
+total_due_label = NodePath("Printout/VBoxContainer/HBoxContainer/VBoxContainer2/TotalDue")
+
+[node name="Printout" type="PanelContainer" parent="." unique_id=2052195626]
+custom_minimum_size = Vector2(284, 0)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -142.0
+offset_top = -236.0
+offset_right = 142.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+theme_override_styles/panel = ExtResource("1_bviet")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Printout" unique_id=1799123235]
+layout_mode = 2
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Printout/VBoxContainer" unique_id=2088697200]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("2_y2esf")
+text = "Invoice"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Printout/VBoxContainer" unique_id=1639327523]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("2_62e6x")
+text = "ORION PRIVATE DEFENSE"
+fit_content = true
+scroll_active = false
+
+[node name="GridContainer" type="GridContainer" parent="Printout/VBoxContainer" unique_id=156692058]
+layout_mode = 2
+columns = 2
+
+[node name="Spacer" type="ColorRect" parent="Printout/VBoxContainer" unique_id=1901458337]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.62352943, 0.6, 0.56078434, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Printout/VBoxContainer" unique_id=1459901692]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Printout/VBoxContainer/HBoxContainer" unique_id=1217513814]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="Printout/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=365936826]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_6xxsv")
+text = "CLIENT"
+fit_content = true
+scroll_active = false
+
+[node name="PlanetName" type="RichTextLabel" parent="Printout/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=984156909]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("2_y2esf")
+text = "Noellan Armed Forces"
+fit_content = true
+scroll_active = false
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Printout/VBoxContainer/HBoxContainer" unique_id=1123159489]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="Printout/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=283030571]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_6xxsv")
+text = "TOTAL DUE"
+fit_content = true
+scroll_active = false
+
+[node name="TotalDue" type="RichTextLabel" parent="Printout/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1990330234]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("2_y2esf")
+text = "$999999999"
+fit_content = true
+scroll_active = false
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="Printout/VBoxContainer" unique_id=488983814]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_6xxsv")
+text = "CLIENT SIGNATURE"
+fit_content = true
+scroll_active = false
+
+[node name="Spacer2" type="Control" parent="Printout/VBoxContainer" unique_id=1510989195]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="Printout/VBoxContainer" unique_id=1842514789]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("5_y2esf")
+text = "THANK YOU FOR CHOOSING US!"
+fit_content = true
+scroll_active = false
+vertical_alignment = 2
+
+[node name="Continue" type="Button" parent="." unique_id=356431678]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 59.0
+offset_top = -30.0
+offset_right = 119.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Continue"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=380757223]
+libraries/ = SubResource("AnimationLibrary_6xxsv")
+autoplay = &"reveal"

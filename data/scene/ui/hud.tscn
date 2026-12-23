@@ -3,7 +3,6 @@
 [ext_resource type="Theme" uid="uid://bpsp8hu86mefr" path="res://data/default_theme.tres" id="1_fgsk2"]
 [ext_resource type="Script" uid="uid://dn145antuokjx" path="res://src/ui/hud.gd" id="1_w6co1"]
 [ext_resource type="Script" uid="uid://67exllxrypee" path="res://src/ui/debug_display.gd" id="2_tc8fk"]
-[ext_resource type="FontFile" uid="uid://dwc14rpwim6yo" path="res://data/font/cdpixelserif.ttf" id="3_aslbe"]
 [ext_resource type="StyleBox" uid="uid://bttwgf7admla4" path="res://data/theme/hud_panel_top.tres" id="4_aslbe"]
 [ext_resource type="Script" uid="uid://c57n8y7x513fg" path="res://src/ui/player_prop_bar.gd" id="4_hflw7"]
 [ext_resource type="PackedScene" uid="uid://c5ha3pi78o63j" path="res://data/scene/ui/dialogue_interface.tscn" id="5_1wrv8"]
@@ -35,7 +34,6 @@ offset_right = 131.0
 grow_vertical = 0
 theme = ExtResource("1_fgsk2")
 theme_override_constants/line_spacing = -4
-theme_override_fonts/font = ExtResource("3_aslbe")
 text = "This is some text.
 New line
 Newline 2"
@@ -94,7 +92,8 @@ theme_override_constants/separation = 4
 [node name="Label" type="Label" parent="Top/Hbox/Hbox" unique_id=1591978549]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("3_aslbe")
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 1)
 text = "SHIELD"
 horizontal_alignment = 2
 
@@ -102,11 +101,13 @@ horizontal_alignment = 2
 custom_minimum_size = Vector2(64, 11)
 layout_mode = 2
 size_flags_vertical = 4
+max_value = 60.0
 step = 1.0
-value = 100.0
+value = 60.0
 rounded = true
 show_percentage = false
 script = ExtResource("4_hflw7")
+prop_max = "shield_max"
 under_value = 25
 
 [node name="Hbox2" type="HBoxContainer" parent="Top/Hbox" unique_id=1799763853]
@@ -148,7 +149,8 @@ over_value = 60
 [node name="Label" type="Label" parent="Top/Hbox/Hbox2" unique_id=76874802]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("3_aslbe")
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 1)
 text = "WEAP. HEAT"
 
 [node name="Bottom" type="PanelContainer" parent="." unique_id=2039089794]
@@ -171,7 +173,8 @@ layout_mode = 2
 [node name="EnemiesLabel" type="Label" parent="Bottom/Hbox" unique_id=313869614]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_aslbe")
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 1)
 text = "LEFT 5"
 horizontal_alignment = 1
 script = ExtResource("7_ysrhe")
@@ -179,16 +182,18 @@ script = ExtResource("7_ysrhe")
 [node name="DamageLabel" type="Label" parent="Bottom/Hbox" unique_id=1943507781]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_aslbe")
-text = "DMG $0"
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 1)
+text = "TEAM LIVES 3"
 horizontal_alignment = 1
 script = ExtResource("7_ysrhe")
-show_what = 1
+show_what = 2
 
 [node name="TerrainLabel" type="RichTextLabel" parent="Bottom/Hbox" unique_id=1649953971]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
-theme_override_fonts/normal_font = ExtResource("3_aslbe")
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 1)
 bbcode_enabled = true
 text = "[color=red][pulse freq=6 ease=-10]TERRAIN"
 fit_content = true

@@ -22,6 +22,7 @@ func _on_host() -> void:
 
 func _on_peer_connected(id : int) -> void:
 	spawn_ship(id)
+	Notification.show_notification.rpc("[color=aqua]%s joined." % [Context.player_data[str(id)]["display_name"]], 3000)
 	
 func _on_peer_disconnected(id : int) -> void:
 	delete_ship(id)

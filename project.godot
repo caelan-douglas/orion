@@ -20,11 +20,16 @@ boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://dfjbxkgefnvs2"
+
 [autoload]
 
 Context="*res://src/context.gd"
 NetworkHandler="*res://src/network_handler.gd"
 Data="*uid://dkhbgpo1upjln"
+Notification="*uid://b1jldccibhth6"
 
 [debug]
 

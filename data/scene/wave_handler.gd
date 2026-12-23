@@ -4,9 +4,16 @@ class_name WaveHandler
 const SHIP := preload("res://data/ship/npc_ship.tscn")
 
 @onready var spawnpoints : Array = get_tree().get_nodes_in_group(&"spawnpoint_npc")
-var wave : int = 0
-var ships_left : int = 0
+@onready var results_screen : CanvasLayer = $ResultsScreen
 
+var wave : int = 0
+var team_lives : int = 3:
+	set(val):
+		team_lives = val
+		if team_lives < 0:
+			_end()
+
+var ships_left : int = 0
 var base_ships : int = 12
 var additional_ships_per_wave : int = 4
 
@@ -17,6 +24,8 @@ func _ready() -> void:
 	ms.replication_config = SceneReplicationConfig.new()
 	ms.replication_config.add_property(^"ships_left".get_as_property_path())
 	ms.replication_config.property_set_replication_mode(^"ships_left".get_as_property_path(), SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
+	ms.replication_config.add_property(^"team_lives".get_as_property_path())
+	ms.replication_config.property_set_replication_mode(^"team_lives".get_as_property_path(), SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE)
 	add_child(ms, true)
 	
 	Context.wave_handler = self
@@ -24,6 +33,7 @@ func _ready() -> void:
 
 func _wave() -> void:
 	if !multiplayer.is_server(): return
+	if team_lives < 0: return
 	
 	await get_tree().create_timer(1).timeout
 	
@@ -48,3 +58,8 @@ func _next_wave() -> void:
 		get_tree().current_scene.add_child.call_deferred(ship_i, true)
 	
 	_wave()
+
+func _end() -> void:
+	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	results_screen.visible = true

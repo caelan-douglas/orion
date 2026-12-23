@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://xtsjixuv1dgg" path="res://src/clouds.gd" id="3_24wfo"]
 [ext_resource type="PackedScene" uid="uid://nrogp80imjoe" path="res://data/scene/ui/pause_hud.tscn" id="3_dogj6"]
 [ext_resource type="Script" uid="uid://b8qo8nh8d70xw" path="res://src/ally_handler.gd" id="5_24wfo"]
+[ext_resource type="PackedScene" uid="uid://n8acj8vccjhg" path="res://data/scene/results_screen.tscn" id="5_tvnvu"]
 [ext_resource type="PackedScene" uid="uid://b2mr4vvqmahic" path="res://data/models/noel/noel_terrain.glb" id="6_x8gyc"]
 [ext_resource type="FastNoiseLite" uid="uid://df3thfjfcd6du" path="res://data/noise/cloud_noise.tres" id="7_x8gyc"]
 [ext_resource type="PackedScene" uid="uid://bbgjr8qcsv6ay" path="res://data/scene/ui/hud.tscn" id="8_dogj6"]
@@ -66,6 +67,9 @@ spawn_path = NodePath("..")
 
 [node name="WaveHandler" type="Node" parent="." unique_id=1267368445]
 script = ExtResource("2_24wfo")
+
+[node name="ResultsScreen" parent="WaveHandler" unique_id=1580656192 instance=ExtResource("5_tvnvu")]
+visible = false
 
 [node name="AllyHandler" type="Node" parent="." unique_id=41938838]
 script = ExtResource("5_24wfo")
@@ -136,7 +140,7 @@ script = ExtResource("8_k5vj1")
 for_player = false
 
 [node name="Camera" parent="." unique_id=1336777514 instance=ExtResource("2_dogj6")]
-transform = Transform3D(-0.9195212, -0.094781294, -0.3814411, 0, 0.97048813, -0.24114895, 0.39304045, -0.22174157, -0.8923844, -74.965256, 2.746461, -327.4711)
+transform = Transform3D(0.70913935, 0.079256184, -0.7005996, 0, 0.993662, 0.11240921, 0.70506835, -0.0797138, 0.7046448, -117.0007, 54.581192, 133.48288)
 
 [node name="CaveLight" type="OmniLight3D" parent="." unique_id=1617789017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.22263, -107.37696, -33.73137)

@@ -164,8 +164,9 @@ shape = SubResource("ConvexPolygonShape3D_54twb")
 
 [node name="HitAudio" type="AudioStreamPlayer3D" parent="." unique_id=121296762]
 stream = SubResource("AudioStreamRandomizer_mq1kl")
-volume_db = -4.0
-max_db = -8.0
+volume_db = -6.0
+max_db = -1.0
+bus = &"SFX"
 
 [node name="FireArea" type="Area3D" parent="." unique_id=680169979]
 collision_mask = 2

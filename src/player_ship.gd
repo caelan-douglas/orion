@@ -28,6 +28,7 @@ func _ready() -> void:
 	if is_multiplayer_authority():
 		$Crosshair.visible = true
 		Context.player = self
+		Context.camera.target = self
 		_check_terrain()
 	else:
 		# get all player data w. names
@@ -47,10 +48,14 @@ func _on_body_entered(body : PhysicsBody3D) -> void:
 	var damage_rel_vel := clampf(remap(absf(last_velocity.length_squared() - linear_velocity.length_squared()), 500, 2300, 0, 1), 0, 1)
 	if damage_rel_vel < 0.01: return
 	
-	print("YOWCH!!!!")
 	shield = shield - damage_rel_vel * 55
 
+@rpc("any_peer", "call_local", "reliable")
 func go_to_spawn() -> void:
+	if multiplayer.get_remote_sender_id() != 1 &&\
+	multiplayer.get_remote_sender_id() != 0 &&\
+	multiplayer.get_remote_sender_id() != multiplayer.get_unique_id(): return
+	
 	var spawnpoint : Node3D = get_tree().get_nodes_in_group(&"spawnpoint_player").pick_random()
 	global_position = spawnpoint.global_position
 	global_rotation = spawnpoint.global_rotation
@@ -60,12 +65,31 @@ func _check_terrain() -> void:
 	near_terrain = _terrain_area.has_overlapping_bodies()
 	_check_terrain()
 
+func _on_shield_changed() -> void:
+	if shield < 1:
+		if multiplayer.is_server():
+			await get_tree().create_timer(10).timeout
+			go_to_spawn.rpc_id(get_multiplayer_authority())
+			shield = shield_max
+			Context.wave_handler.team_lives -= 1
+		elif is_multiplayer_authority():
+			if Context.wave_handler.team_lives > 0:
+				var spectate_ships := get_tree().get_nodes_in_group(&"players")
+				if spectate_ships.size() > 1:
+					spectate_ships.erase(self)
+				var spec_ship : Ship = spectate_ships.pick_random()
+				Context.camera.target = spec_ship
+				var spec_display_name : String = Context.player_data[str(Context.camera.target.get_multiplayer_authority())]["display_name"]
+				for i in range(10, 0, -1):
+					Notification.show_notification("Spectating %s\nRespawn in %s" % [spec_display_name, i], 1000)
+					await get_tree().create_timer(1).timeout
+				Context.camera.target = self
+
 func _physics_process(delta: float) -> void:
 	# handle input before base ship process
 	if is_multiplayer_authority():
 		_handle_input()
-		if get_viewport().get_camera_3d() is Camera:
-			get_viewport().get_camera_3d().target = self
+	
 	# base ship process
 	super(delta)
 	last_velocity = linear_velocity

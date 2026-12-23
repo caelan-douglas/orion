@@ -10,6 +10,7 @@ var fox_max : float = 135
 
 
 func _ready() -> void:
+	Context.camera = self
 	# TODO: debug npc ship cam, remove later
 	if multiplayer.is_server():
 		await get_tree().create_timer(1).timeout

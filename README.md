@@ -10,6 +10,8 @@ No AI was used to make this game.
 
 TODO: add local server host steps...
 
+Inspired by the likes of Star Fox, Spyro 1/2/3, and Parking Garage Rally Circuit.
+
 ## Exporting
 
 The project uses a custom web export template with some Godot features removed to reduce the size of the wasm. The profile is under `data/export_templates/comp_profile.gdbuild`. You can make your own copy of this template by downloading the Godot source code for your version and following this guide:

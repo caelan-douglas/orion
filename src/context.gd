@@ -18,6 +18,7 @@ var paused : bool:
 		
 		pause_hud.visible = val
 
+var camera : Camera
 var player : PlayerShip
 var wave_handler : WaveHandler
 

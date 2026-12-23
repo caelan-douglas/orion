@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cngyo3fwsbxe5"]
+
+[ext_resource type="FontFile" uid="uid://dhukwxw0ghs4m" path="res://data/font/cd9x5.ttf" id="1_lhg7u"]
+[ext_resource type="Script" uid="uid://bqjpqgawtd20o" path="res://src/ui/player_data_label.gd" id="2_jf744"]
+
+[node name="ResultsScreenPlayerEntry" type="RichTextLabel" unique_id=1853377280]
+modulate = Color(0.6901961, 0.18431373, 0.3764706, 1)
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("1_lhg7u")
+bbcode_enabled = true
+text = "Name
+$AMT"
+fit_content = true
+scroll_active = false
+script = ExtResource("2_jf744")
+wave_damage = true

@@ -6,7 +6,7 @@
 [ext_resource type="StyleBox" uid="uid://cjwl5hhes4m7j" path="res://data/theme/lineedit.tres" id="4_e74n4"]
 [ext_resource type="StyleBox" uid="uid://bgpekpnxu67ri" path="res://data/theme/lineedit_focused.tres" id="4_vjq4v"]
 [ext_resource type="StyleBox" uid="uid://bjc2e2iy6wi2y" path="res://data/theme/panel.tres" id="5_vjq4v"]
-[ext_resource type="FontFile" uid="uid://dwc14rpwim6yo" path="res://data/font/cdpixelserif.ttf" id="7_8doc8"]
+[ext_resource type="FontFile" uid="uid://dhukwxw0ghs4m" path="res://data/font/cd9x5.ttf" id="7_8doc8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qfra2"]
 bg_color = Color(1, 1, 1, 1)

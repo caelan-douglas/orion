@@ -116,6 +116,7 @@ func _on_peer_authenticating(id : int) -> void:
 	sm.send_auth(id, "0".to_ascii_buffer())
 
 func _on_peer_disconnected(id : int) -> void:
+	Notification.show_notification.rpc("[color=aqua]%s left." % [Context.player_data[str(id)]["display_name"]], 3000)
 	if Context.player_data.has(str(id)):
 		print("[NetworkHandler] Peer left: ", Context.player_data[str(id)])
 		Context.player_data.erase(str(id))
