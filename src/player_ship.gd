@@ -140,4 +140,4 @@ func _unhandled_input(event: InputEvent) -> void:
 		var crosshair_delta : Vector2 = event.relative.rotated(rotation.z - Context.camera.rotation.z)
 		crosshair_pos.x += crosshair_delta.x * aim_sensitivity
 		crosshair_pos.y += -crosshair_delta.y * aim_sensitivity
-		crosshair_pos = crosshair_pos.clamp(Vector2(-1, -1), Vector2(1, 1))
+		crosshair_pos = crosshair_pos.limit_length(1.4)
